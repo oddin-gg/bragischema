@@ -617,6 +617,26 @@ export class CS2MapScoreState extends jspb.Message {
   getAwayScore(): number;
   setAwayScore(value: number): void;
 
+  hasHomeTimeoutsRemaining(): boolean;
+  clearHomeTimeoutsRemaining(): void;
+  getHomeTimeoutsRemaining(): number;
+  setHomeTimeoutsRemaining(value: number): void;
+
+  hasAwayTimeoutsRemaining(): boolean;
+  clearAwayTimeoutsRemaining(): void;
+  getAwayTimeoutsRemaining(): number;
+  setAwayTimeoutsRemaining(value: number): void;
+
+  hasHomeTimeoutsMax(): boolean;
+  clearHomeTimeoutsMax(): void;
+  getHomeTimeoutsMax(): number;
+  setHomeTimeoutsMax(value: number): void;
+
+  hasAwayTimeoutsMax(): boolean;
+  clearAwayTimeoutsMax(): void;
+  getAwayTimeoutsMax(): number;
+  setAwayTimeoutsMax(value: number): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): CS2MapScoreState.AsObject;
   static toObject(includeInstance: boolean, msg: CS2MapScoreState): CS2MapScoreState.AsObject;
@@ -631,6 +651,10 @@ export namespace CS2MapScoreState {
   export type AsObject = {
     homeScore: number,
     awayScore: number,
+    homeTimeoutsRemaining: number,
+    awayTimeoutsRemaining: number,
+    homeTimeoutsMax: number,
+    awayTimeoutsMax: number,
   }
 }
 
@@ -782,6 +806,11 @@ export class CS2RoundInfoState extends jspb.Message {
   getHomeWon(): boolean;
   setHomeWon(value: boolean): void;
 
+  hasTimeoutTeamUrn(): boolean;
+  clearTimeoutTeamUrn(): void;
+  getTimeoutTeamUrn(): string;
+  setTimeoutTeamUrn(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): CS2RoundInfoState.AsObject;
   static toObject(includeInstance: boolean, msg: CS2RoundInfoState): CS2RoundInfoState.AsObject;
@@ -800,6 +829,7 @@ export namespace CS2RoundInfoState {
     winningTeamUrn: string,
     winReason: CS2WinReasonMap[keyof CS2WinReasonMap],
     homeWon: boolean,
+    timeoutTeamUrn: string,
   }
 }
 
@@ -3069,6 +3099,7 @@ export interface CS2RoundStateTypeMap {
   CS2_ROUND_STATE_TYPE_IN_PROGRESS: 2;
   CS2_ROUND_STATE_TYPE_PAUSED: 3;
   CS2_ROUND_STATE_TYPE_FINISHED: 4;
+  CS2_ROUND_STATE_TYPE_TACTICAL_TIMEOUT: 5;
 }
 
 export const CS2RoundStateType: CS2RoundStateTypeMap;
