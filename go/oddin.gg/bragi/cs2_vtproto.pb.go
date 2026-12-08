@@ -2077,6 +2077,18 @@ func (m *CS2MapStart) CloneVT() *CS2MapStart {
 	r := new(CS2MapStart)
 	r.MapTime = (*durationpb.Duration)((*durationpb1.Duration)(m.MapTime).CloneVT())
 	r.MapName = m.MapName
+	if rhs := m.HomeTeamUrn; rhs != nil {
+		tmpVal := *rhs
+		r.HomeTeamUrn = &tmpVal
+	}
+	if rhs := m.AwayTeamUrn; rhs != nil {
+		tmpVal := *rhs
+		r.AwayTeamUrn = &tmpVal
+	}
+	if rhs := m.HomeStartsAsDark; rhs != nil {
+		tmpVal := *rhs
+		r.HomeStartsAsDark = &tmpVal
+	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
 		copy(r.unknownFields, m.unknownFields)
@@ -5901,6 +5913,15 @@ func (this *CS2MapStart) EqualVT(that *CS2MapStart) bool {
 		return false
 	}
 	if this.MapName != that.MapName {
+		return false
+	}
+	if p, q := this.HomeTeamUrn, that.HomeTeamUrn; (p == nil && q != nil) || (p != nil && (q == nil || *p != *q)) {
+		return false
+	}
+	if p, q := this.AwayTeamUrn, that.AwayTeamUrn; (p == nil && q != nil) || (p != nil && (q == nil || *p != *q)) {
+		return false
+	}
+	if p, q := this.HomeStartsAsDark, that.HomeStartsAsDark; (p == nil && q != nil) || (p != nil && (q == nil || *p != *q)) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)

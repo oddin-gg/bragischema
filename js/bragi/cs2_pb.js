@@ -22191,7 +22191,10 @@ proto.bragi.CS2MapStart.prototype.toObject = function(opt_includeInstance) {
 proto.bragi.CS2MapStart.toObject = function(includeInstance, msg) {
   var f, obj = {
 mapTime: (f = msg.getMapTime()) && google_protobuf_duration_pb.Duration.toObject(includeInstance, f),
-mapName: jspb.Message.getFieldWithDefault(msg, 2, "")
+mapName: jspb.Message.getFieldWithDefault(msg, 2, ""),
+homeTeamUrn: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
+awayTeamUrn: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
+homeStartsAsDark: (f = jspb.Message.getBooleanField(msg, 5)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -22237,6 +22240,18 @@ proto.bragi.CS2MapStart.deserializeBinaryFromReader = function(msg, reader) {
       var value = /** @type {string} */ (reader.readString());
       msg.setMapName(value);
       break;
+    case 3:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setHomeTeamUrn(value);
+      break;
+    case 4:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setAwayTeamUrn(value);
+      break;
+    case 5:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setHomeStartsAsDark(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -22278,6 +22293,27 @@ proto.bragi.CS2MapStart.serializeBinaryToWriter = function(message, writer) {
   if (f.length > 0) {
     writer.writeString(
       2,
+      f
+    );
+  }
+  f = /** @type {string} */ (jspb.Message.getField(message, 3));
+  if (f != null) {
+    writer.writeString(
+      3,
+      f
+    );
+  }
+  f = /** @type {string} */ (jspb.Message.getField(message, 4));
+  if (f != null) {
+    writer.writeString(
+      4,
+      f
+    );
+  }
+  f = /** @type {boolean} */ (jspb.Message.getField(message, 5));
+  if (f != null) {
+    writer.writeBool(
+      5,
       f
     );
   }
@@ -22336,6 +22372,114 @@ proto.bragi.CS2MapStart.prototype.getMapName = function() {
  */
 proto.bragi.CS2MapStart.prototype.setMapName = function(value) {
   return jspb.Message.setProto3StringField(this, 2, value);
+};
+
+
+/**
+ * optional string home_team_urn = 3;
+ * @return {string}
+ */
+proto.bragi.CS2MapStart.prototype.getHomeTeamUrn = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 3, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.bragi.CS2MapStart} returns this
+ */
+proto.bragi.CS2MapStart.prototype.setHomeTeamUrn = function(value) {
+  return jspb.Message.setField(this, 3, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.bragi.CS2MapStart} returns this
+ */
+proto.bragi.CS2MapStart.prototype.clearHomeTeamUrn = function() {
+  return jspb.Message.setField(this, 3, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.CS2MapStart.prototype.hasHomeTeamUrn = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional string away_team_urn = 4;
+ * @return {string}
+ */
+proto.bragi.CS2MapStart.prototype.getAwayTeamUrn = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 4, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.bragi.CS2MapStart} returns this
+ */
+proto.bragi.CS2MapStart.prototype.setAwayTeamUrn = function(value) {
+  return jspb.Message.setField(this, 4, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.bragi.CS2MapStart} returns this
+ */
+proto.bragi.CS2MapStart.prototype.clearAwayTeamUrn = function() {
+  return jspb.Message.setField(this, 4, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.CS2MapStart.prototype.hasAwayTeamUrn = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * optional bool home_starts_as_dark = 5;
+ * @return {boolean}
+ */
+proto.bragi.CS2MapStart.prototype.getHomeStartsAsDark = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 5, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.bragi.CS2MapStart} returns this
+ */
+proto.bragi.CS2MapStart.prototype.setHomeStartsAsDark = function(value) {
+  return jspb.Message.setField(this, 5, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.bragi.CS2MapStart} returns this
+ */
+proto.bragi.CS2MapStart.prototype.clearHomeStartsAsDark = function() {
+  return jspb.Message.setField(this, 5, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.CS2MapStart.prototype.hasHomeStartsAsDark = function() {
+  return jspb.Message.getField(this, 5) != null;
 };
 
 

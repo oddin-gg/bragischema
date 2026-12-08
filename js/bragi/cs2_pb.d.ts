@@ -2836,6 +2836,21 @@ export class CS2MapStart extends jspb.Message {
   getMapName(): string;
   setMapName(value: string): void;
 
+  hasHomeTeamUrn(): boolean;
+  clearHomeTeamUrn(): void;
+  getHomeTeamUrn(): string;
+  setHomeTeamUrn(value: string): void;
+
+  hasAwayTeamUrn(): boolean;
+  clearAwayTeamUrn(): void;
+  getAwayTeamUrn(): string;
+  setAwayTeamUrn(value: string): void;
+
+  hasHomeStartsAsDark(): boolean;
+  clearHomeStartsAsDark(): void;
+  getHomeStartsAsDark(): boolean;
+  setHomeStartsAsDark(value: boolean): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): CS2MapStart.AsObject;
   static toObject(includeInstance: boolean, msg: CS2MapStart): CS2MapStart.AsObject;
@@ -2850,6 +2865,9 @@ export namespace CS2MapStart {
   export type AsObject = {
     mapTime?: google_protobuf_duration_pb.Duration.AsObject,
     mapName: string,
+    homeTeamUrn: string,
+    awayTeamUrn: string,
+    homeStartsAsDark: boolean,
   }
 }
 
