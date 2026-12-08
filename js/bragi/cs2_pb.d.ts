@@ -2846,10 +2846,8 @@ export class CS2MapStart extends jspb.Message {
   getAwayTeamUrn(): string;
   setAwayTeamUrn(value: string): void;
 
-  hasHomeStartsAsDark(): boolean;
-  clearHomeStartsAsDark(): void;
-  getHomeStartsAsDark(): boolean;
-  setHomeStartsAsDark(value: boolean): void;
+  getHomeTeamStartingSide(): CS2SideMap[keyof CS2SideMap];
+  setHomeTeamStartingSide(value: CS2SideMap[keyof CS2SideMap]): void;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): CS2MapStart.AsObject;
@@ -2867,7 +2865,7 @@ export namespace CS2MapStart {
     mapName: string,
     homeTeamUrn: string,
     awayTeamUrn: string,
-    homeStartsAsDark: boolean,
+    homeTeamStartingSide: CS2SideMap[keyof CS2SideMap],
   }
 }
 

@@ -656,16 +656,16 @@ message CS2MapStart {
   google.protobuf.Duration map_time = 1 [deprecated=true]; // Deprecated. Use CS2Event.timestamp.
   string map_name = 2;
 
-  // URN of the home team on this map. Unset when the team mapping was not resolvable for this frame.
+  // URN of the home team on this map, in format e.g. 'od:team:123'. The same team as CS2MatchState.home_team.
+  // Unset when not known at map start.
   optional string home_team_urn = 3;
 
-  // URN of the away team on this map. Unset when the team mapping was not resolvable for this frame.
+  // URN of the away team on this map, in format e.g. 'od:team:123'. The same team as CS2MatchState.away_team.
+  // Unset when not known at map start.
   optional string away_team_urn = 4;
 
-  // True when the home team starts the map on the dark (T) side, false when it starts on light (CT).
-  // Sides swap at the half and again each overtime half.
-  // Unset when the starting side was not resolvable for this frame.
-  optional bool home_starts_as_dark = 5;
+  // Side the home team starts the map on. CS2_SIDE_UNSPECIFIED when not known at map start.
+  CS2Side home_team_starting_side = 5;
 }
 
 message CS2RoundEnd {
