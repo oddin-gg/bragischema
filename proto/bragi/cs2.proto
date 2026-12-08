@@ -655,6 +655,17 @@ message CS2MapEnd {
 message CS2MapStart {
   google.protobuf.Duration map_time = 1 [deprecated=true]; // Deprecated. Use CS2Event.timestamp.
   string map_name = 2;
+
+  // URN of the home team on this map, in format e.g. 'od:team:123'. The same team as CS2MatchState.home_team.
+  // Unset when not known at map start.
+  optional string home_team_urn = 3;
+
+  // URN of the away team on this map, in format e.g. 'od:team:123'. The same team as CS2MatchState.away_team.
+  // Unset when not known at map start.
+  optional string away_team_urn = 4;
+
+  // Side the home team starts the map on. CS2_SIDE_UNSPECIFIED when not known at map start.
+  CS2Side home_team_starting_side = 5;
 }
 
 message CS2RoundEnd {
