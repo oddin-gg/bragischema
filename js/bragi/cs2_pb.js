@@ -22431,7 +22431,10 @@ proto.bragi.CS2MapStart.prototype.toObject = function(opt_includeInstance) {
 proto.bragi.CS2MapStart.toObject = function(includeInstance, msg) {
   var f, obj = {
 mapTime: (f = msg.getMapTime()) && google_protobuf_duration_pb.Duration.toObject(includeInstance, f),
-mapName: jspb.Message.getFieldWithDefault(msg, 2, "")
+mapName: jspb.Message.getFieldWithDefault(msg, 2, ""),
+homeTeamUrn: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
+awayTeamUrn: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
+homeTeamStartingSide: jspb.Message.getFieldWithDefault(msg, 5, 0)
   };
 
   if (includeInstance) {
@@ -22477,6 +22480,18 @@ proto.bragi.CS2MapStart.deserializeBinaryFromReader = function(msg, reader) {
       var value = /** @type {string} */ (reader.readString());
       msg.setMapName(value);
       break;
+    case 3:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setHomeTeamUrn(value);
+      break;
+    case 4:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setAwayTeamUrn(value);
+      break;
+    case 5:
+      var value = /** @type {!proto.bragi.CS2Side} */ (reader.readEnum());
+      msg.setHomeTeamStartingSide(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -22518,6 +22533,27 @@ proto.bragi.CS2MapStart.serializeBinaryToWriter = function(message, writer) {
   if (f.length > 0) {
     writer.writeString(
       2,
+      f
+    );
+  }
+  f = /** @type {string} */ (jspb.Message.getField(message, 3));
+  if (f != null) {
+    writer.writeString(
+      3,
+      f
+    );
+  }
+  f = /** @type {string} */ (jspb.Message.getField(message, 4));
+  if (f != null) {
+    writer.writeString(
+      4,
+      f
+    );
+  }
+  f = message.getHomeTeamStartingSide();
+  if (f !== 0.0) {
+    writer.writeEnum(
+      5,
       f
     );
   }
@@ -22576,6 +22612,96 @@ proto.bragi.CS2MapStart.prototype.getMapName = function() {
  */
 proto.bragi.CS2MapStart.prototype.setMapName = function(value) {
   return jspb.Message.setProto3StringField(this, 2, value);
+};
+
+
+/**
+ * optional string home_team_urn = 3;
+ * @return {string}
+ */
+proto.bragi.CS2MapStart.prototype.getHomeTeamUrn = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 3, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.bragi.CS2MapStart} returns this
+ */
+proto.bragi.CS2MapStart.prototype.setHomeTeamUrn = function(value) {
+  return jspb.Message.setField(this, 3, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.bragi.CS2MapStart} returns this
+ */
+proto.bragi.CS2MapStart.prototype.clearHomeTeamUrn = function() {
+  return jspb.Message.setField(this, 3, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.CS2MapStart.prototype.hasHomeTeamUrn = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional string away_team_urn = 4;
+ * @return {string}
+ */
+proto.bragi.CS2MapStart.prototype.getAwayTeamUrn = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 4, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.bragi.CS2MapStart} returns this
+ */
+proto.bragi.CS2MapStart.prototype.setAwayTeamUrn = function(value) {
+  return jspb.Message.setField(this, 4, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.bragi.CS2MapStart} returns this
+ */
+proto.bragi.CS2MapStart.prototype.clearAwayTeamUrn = function() {
+  return jspb.Message.setField(this, 4, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.CS2MapStart.prototype.hasAwayTeamUrn = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * optional CS2Side home_team_starting_side = 5;
+ * @return {!proto.bragi.CS2Side}
+ */
+proto.bragi.CS2MapStart.prototype.getHomeTeamStartingSide = function() {
+  return /** @type {!proto.bragi.CS2Side} */ (jspb.Message.getFieldWithDefault(this, 5, 0));
+};
+
+
+/**
+ * @param {!proto.bragi.CS2Side} value
+ * @return {!proto.bragi.CS2MapStart} returns this
+ */
+proto.bragi.CS2MapStart.prototype.setHomeTeamStartingSide = function(value) {
+  return jspb.Message.setProto3EnumField(this, 5, value);
 };
 
 
