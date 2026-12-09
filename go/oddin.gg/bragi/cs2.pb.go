@@ -135,14 +135,11 @@ func (CS2WinReason) EnumDescriptor() ([]byte, []int) {
 type CS2RoundStateType int32
 
 const (
-	CS2RoundStateType_CS2_ROUND_STATE_TYPE_UNSPECIFIED CS2RoundStateType = 0
-	CS2RoundStateType_CS2_ROUND_STATE_TYPE_BUY_TIME    CS2RoundStateType = 1
-	CS2RoundStateType_CS2_ROUND_STATE_TYPE_IN_PROGRESS CS2RoundStateType = 2
-	// The game is paused: a technical or admin pause.
-	CS2RoundStateType_CS2_ROUND_STATE_TYPE_PAUSED   CS2RoundStateType = 3
-	CS2RoundStateType_CS2_ROUND_STATE_TYPE_FINISHED CS2RoundStateType = 4
-	// A team called a tactical timeout. CS2RoundInfoState.timeout_team_urn names the team when it is known.
-	// CS2RoundTimeState.time_remaining is the time left in the timeout.
+	CS2RoundStateType_CS2_ROUND_STATE_TYPE_UNSPECIFIED      CS2RoundStateType = 0
+	CS2RoundStateType_CS2_ROUND_STATE_TYPE_BUY_TIME         CS2RoundStateType = 1
+	CS2RoundStateType_CS2_ROUND_STATE_TYPE_IN_PROGRESS      CS2RoundStateType = 2
+	CS2RoundStateType_CS2_ROUND_STATE_TYPE_PAUSED           CS2RoundStateType = 3
+	CS2RoundStateType_CS2_ROUND_STATE_TYPE_FINISHED         CS2RoundStateType = 4
 	CS2RoundStateType_CS2_ROUND_STATE_TYPE_TACTICAL_TIMEOUT CS2RoundStateType = 5
 )
 
@@ -1412,23 +1409,15 @@ func (x *CS2MapInfoState) GetWinTeamUrn() string {
 }
 
 type CS2MapScoreState struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	HomeScore uint32                 `protobuf:"varint,1,opt,name=home_score,json=homeScore,proto3" json:"home_score,omitempty"`
-	AwayScore uint32                 `protobuf:"varint,2,opt,name=away_score,json=awayScore,proto3" json:"away_score,omitempty"`
-	// Tactical timeouts the home team has left on this map. 0 means none left.
-	// Unset until the data source reports a count for this map.
-	HomeTimeoutsRemaining *uint32 `protobuf:"varint,3,opt,name=home_timeouts_remaining,json=homeTimeoutsRemaining,proto3,oneof" json:"home_timeouts_remaining,omitempty"`
-	// Tactical timeouts the away team has left on this map. 0 means none left.
-	// Unset until the data source reports a count for this map.
-	AwayTimeoutsRemaining *uint32 `protobuf:"varint,4,opt,name=away_timeouts_remaining,json=awayTimeoutsRemaining,proto3,oneof" json:"away_timeouts_remaining,omitempty"`
-	// The highest value of home_timeouts_remaining seen on this map. Normally this is the number at map start.
-	// It can be lower than the real maximum if the data source started to report the map after the team used a timeout.
-	// Unset when home_timeouts_remaining is unset.
-	HomeTimeoutsMax *uint32 `protobuf:"varint,5,opt,name=home_timeouts_max,json=homeTimeoutsMax,proto3,oneof" json:"home_timeouts_max,omitempty"`
-	// The highest value of away_timeouts_remaining seen on this map. Unset when away_timeouts_remaining is unset.
-	AwayTimeoutsMax *uint32 `protobuf:"varint,6,opt,name=away_timeouts_max,json=awayTimeoutsMax,proto3,oneof" json:"away_timeouts_max,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	HomeScore             uint32                 `protobuf:"varint,1,opt,name=home_score,json=homeScore,proto3" json:"home_score,omitempty"`
+	AwayScore             uint32                 `protobuf:"varint,2,opt,name=away_score,json=awayScore,proto3" json:"away_score,omitempty"`
+	HomeTimeoutsRemaining *uint32                `protobuf:"varint,3,opt,name=home_timeouts_remaining,json=homeTimeoutsRemaining,proto3,oneof" json:"home_timeouts_remaining,omitempty"`
+	AwayTimeoutsRemaining *uint32                `protobuf:"varint,4,opt,name=away_timeouts_remaining,json=awayTimeoutsRemaining,proto3,oneof" json:"away_timeouts_remaining,omitempty"`
+	HomeTimeoutsMax       *uint32                `protobuf:"varint,5,opt,name=home_timeouts_max,json=homeTimeoutsMax,proto3,oneof" json:"home_timeouts_max,omitempty"`
+	AwayTimeoutsMax       *uint32                `protobuf:"varint,6,opt,name=away_timeouts_max,json=awayTimeoutsMax,proto3,oneof" json:"away_timeouts_max,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *CS2MapScoreState) Reset() {
@@ -1766,9 +1755,7 @@ type CS2RoundInfoState struct {
 	WinningTeamUrn *string                `protobuf:"bytes,4,opt,name=winning_team_urn,json=winningTeamUrn,proto3,oneof" json:"winning_team_urn,omitempty"`
 	WinReason      *CS2WinReason          `protobuf:"varint,5,opt,name=win_reason,json=winReason,proto3,enum=bragi.CS2WinReason,oneof" json:"win_reason,omitempty"`
 	HomeWon        *bool                  `protobuf:"varint,6,opt,name=home_won,json=homeWon,proto3,oneof" json:"home_won,omitempty"`
-	// URN of the team that called the tactical timeout.
-	// Set only when round_type is CS2_ROUND_STATE_TYPE_TACTICAL_TIMEOUT and the team is known.
-	TimeoutTeamUrn *string `protobuf:"bytes,7,opt,name=timeout_team_urn,json=timeoutTeamUrn,proto3,oneof" json:"timeout_team_urn,omitempty"`
+	TimeoutTeamUrn *string                `protobuf:"bytes,7,opt,name=timeout_team_urn,json=timeoutTeamUrn,proto3,oneof" json:"timeout_team_urn,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }

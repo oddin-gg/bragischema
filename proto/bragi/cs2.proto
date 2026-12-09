@@ -178,17 +178,9 @@ message CS2MapInfoState {
 message CS2MapScoreState {
   uint32 home_score = 1;
   uint32 away_score = 2;
-  // Tactical timeouts the home team has left on this map. 0 means none left.
-  // Unset until the data source reports a count for this map.
   optional uint32 home_timeouts_remaining = 3;
-  // Tactical timeouts the away team has left on this map. 0 means none left.
-  // Unset until the data source reports a count for this map.
   optional uint32 away_timeouts_remaining = 4;
-  // The highest value of home_timeouts_remaining seen on this map. Normally this is the number at map start.
-  // It can be lower than the real maximum if the data source started to report the map after the team used a timeout.
-  // Unset when home_timeouts_remaining is unset.
   optional uint32 home_timeouts_max = 5;
-  // The highest value of away_timeouts_remaining seen on this map. Unset when away_timeouts_remaining is unset.
   optional uint32 away_timeouts_max = 6;
 }
 
@@ -232,8 +224,6 @@ message CS2RoundInfoState {
   optional string winning_team_urn = 4;
   optional CS2WinReason win_reason = 5;
   optional bool home_won = 6;
-  // URN of the team that called the tactical timeout.
-  // Set only when round_type is CS2_ROUND_STATE_TYPE_TACTICAL_TIMEOUT and the team is known.
   optional string timeout_team_urn = 7;
 }
 
@@ -744,11 +734,8 @@ enum CS2RoundStateType {
   CS2_ROUND_STATE_TYPE_UNSPECIFIED = 0;
   CS2_ROUND_STATE_TYPE_BUY_TIME = 1;
   CS2_ROUND_STATE_TYPE_IN_PROGRESS = 2;
-  // The game is paused: a technical or admin pause.
   CS2_ROUND_STATE_TYPE_PAUSED = 3;
   CS2_ROUND_STATE_TYPE_FINISHED = 4;
-  // A team called a tactical timeout. CS2RoundInfoState.timeout_team_urn names the team when it is known.
-  // CS2RoundTimeState.time_remaining is the time left in the timeout.
   CS2_ROUND_STATE_TYPE_TACTICAL_TIMEOUT = 5;
 }
 
