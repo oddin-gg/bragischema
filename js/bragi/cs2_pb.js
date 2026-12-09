@@ -6150,7 +6150,11 @@ proto.bragi.CS2MapScoreState.prototype.toObject = function(opt_includeInstance) 
 proto.bragi.CS2MapScoreState.toObject = function(includeInstance, msg) {
   var f, obj = {
 homeScore: jspb.Message.getFieldWithDefault(msg, 1, 0),
-awayScore: jspb.Message.getFieldWithDefault(msg, 2, 0)
+awayScore: jspb.Message.getFieldWithDefault(msg, 2, 0),
+homeTimeoutsRemaining: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
+awayTimeoutsRemaining: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
+homeTimeoutsMax: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
+awayTimeoutsMax: (f = jspb.Message.getField(msg, 6)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -6195,6 +6199,22 @@ proto.bragi.CS2MapScoreState.deserializeBinaryFromReader = function(msg, reader)
       var value = /** @type {number} */ (reader.readUint32());
       msg.setAwayScore(value);
       break;
+    case 3:
+      var value = /** @type {number} */ (reader.readUint32());
+      msg.setHomeTimeoutsRemaining(value);
+      break;
+    case 4:
+      var value = /** @type {number} */ (reader.readUint32());
+      msg.setAwayTimeoutsRemaining(value);
+      break;
+    case 5:
+      var value = /** @type {number} */ (reader.readUint32());
+      msg.setHomeTimeoutsMax(value);
+      break;
+    case 6:
+      var value = /** @type {number} */ (reader.readUint32());
+      msg.setAwayTimeoutsMax(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -6238,6 +6258,34 @@ proto.bragi.CS2MapScoreState.serializeBinaryToWriter = function(message, writer)
       f
     );
   }
+  f = /** @type {number} */ (jspb.Message.getField(message, 3));
+  if (f != null) {
+    writer.writeUint32(
+      3,
+      f
+    );
+  }
+  f = /** @type {number} */ (jspb.Message.getField(message, 4));
+  if (f != null) {
+    writer.writeUint32(
+      4,
+      f
+    );
+  }
+  f = /** @type {number} */ (jspb.Message.getField(message, 5));
+  if (f != null) {
+    writer.writeUint32(
+      5,
+      f
+    );
+  }
+  f = /** @type {number} */ (jspb.Message.getField(message, 6));
+  if (f != null) {
+    writer.writeUint32(
+      6,
+      f
+    );
+  }
 };
 
 
@@ -6274,6 +6322,150 @@ proto.bragi.CS2MapScoreState.prototype.getAwayScore = function() {
  */
 proto.bragi.CS2MapScoreState.prototype.setAwayScore = function(value) {
   return jspb.Message.setProto3IntField(this, 2, value);
+};
+
+
+/**
+ * optional uint32 home_timeouts_remaining = 3;
+ * @return {number}
+ */
+proto.bragi.CS2MapScoreState.prototype.getHomeTimeoutsRemaining = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.bragi.CS2MapScoreState} returns this
+ */
+proto.bragi.CS2MapScoreState.prototype.setHomeTimeoutsRemaining = function(value) {
+  return jspb.Message.setField(this, 3, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.bragi.CS2MapScoreState} returns this
+ */
+proto.bragi.CS2MapScoreState.prototype.clearHomeTimeoutsRemaining = function() {
+  return jspb.Message.setField(this, 3, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.CS2MapScoreState.prototype.hasHomeTimeoutsRemaining = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional uint32 away_timeouts_remaining = 4;
+ * @return {number}
+ */
+proto.bragi.CS2MapScoreState.prototype.getAwayTimeoutsRemaining = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 4, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.bragi.CS2MapScoreState} returns this
+ */
+proto.bragi.CS2MapScoreState.prototype.setAwayTimeoutsRemaining = function(value) {
+  return jspb.Message.setField(this, 4, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.bragi.CS2MapScoreState} returns this
+ */
+proto.bragi.CS2MapScoreState.prototype.clearAwayTimeoutsRemaining = function() {
+  return jspb.Message.setField(this, 4, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.CS2MapScoreState.prototype.hasAwayTimeoutsRemaining = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * optional uint32 home_timeouts_max = 5;
+ * @return {number}
+ */
+proto.bragi.CS2MapScoreState.prototype.getHomeTimeoutsMax = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 5, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.bragi.CS2MapScoreState} returns this
+ */
+proto.bragi.CS2MapScoreState.prototype.setHomeTimeoutsMax = function(value) {
+  return jspb.Message.setField(this, 5, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.bragi.CS2MapScoreState} returns this
+ */
+proto.bragi.CS2MapScoreState.prototype.clearHomeTimeoutsMax = function() {
+  return jspb.Message.setField(this, 5, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.CS2MapScoreState.prototype.hasHomeTimeoutsMax = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional uint32 away_timeouts_max = 6;
+ * @return {number}
+ */
+proto.bragi.CS2MapScoreState.prototype.getAwayTimeoutsMax = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 6, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.bragi.CS2MapScoreState} returns this
+ */
+proto.bragi.CS2MapScoreState.prototype.setAwayTimeoutsMax = function(value) {
+  return jspb.Message.setField(this, 6, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.bragi.CS2MapScoreState} returns this
+ */
+proto.bragi.CS2MapScoreState.prototype.clearAwayTimeoutsMax = function() {
+  return jspb.Message.setField(this, 6, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.CS2MapScoreState.prototype.hasAwayTimeoutsMax = function() {
+  return jspb.Message.getField(this, 6) != null;
 };
 
 
@@ -7178,7 +7370,8 @@ startTime: (f = msg.getStartTime()) && google_protobuf_timestamp_pb.Timestamp.to
 endTime: (f = msg.getEndTime()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
 winningTeamUrn: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
 winReason: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
-homeWon: (f = jspb.Message.getBooleanField(msg, 6)) == null ? undefined : f
+homeWon: (f = jspb.Message.getBooleanField(msg, 6)) == null ? undefined : f,
+timeoutTeamUrn: (f = jspb.Message.getField(msg, 7)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -7240,6 +7433,10 @@ proto.bragi.CS2RoundInfoState.deserializeBinaryFromReader = function(msg, reader
     case 6:
       var value = /** @type {boolean} */ (reader.readBool());
       msg.setHomeWon(value);
+      break;
+    case 7:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setTimeoutTeamUrn(value);
       break;
     default:
       reader.skipField();
@@ -7311,6 +7508,13 @@ proto.bragi.CS2RoundInfoState.serializeBinaryToWriter = function(message, writer
   if (f != null) {
     writer.writeBool(
       6,
+      f
+    );
+  }
+  f = /** @type {string} */ (jspb.Message.getField(message, 7));
+  if (f != null) {
+    writer.writeString(
+      7,
       f
     );
   }
@@ -7514,6 +7718,42 @@ proto.bragi.CS2RoundInfoState.prototype.clearHomeWon = function() {
  */
 proto.bragi.CS2RoundInfoState.prototype.hasHomeWon = function() {
   return jspb.Message.getField(this, 6) != null;
+};
+
+
+/**
+ * optional string timeout_team_urn = 7;
+ * @return {string}
+ */
+proto.bragi.CS2RoundInfoState.prototype.getTimeoutTeamUrn = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 7, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.bragi.CS2RoundInfoState} returns this
+ */
+proto.bragi.CS2RoundInfoState.prototype.setTimeoutTeamUrn = function(value) {
+  return jspb.Message.setField(this, 7, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.bragi.CS2RoundInfoState} returns this
+ */
+proto.bragi.CS2RoundInfoState.prototype.clearTimeoutTeamUrn = function() {
+  return jspb.Message.setField(this, 7, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.CS2RoundInfoState.prototype.hasTimeoutTeamUrn = function() {
+  return jspb.Message.getField(this, 7) != null;
 };
 
 
@@ -23883,7 +24123,8 @@ proto.bragi.CS2RoundStateType = {
   CS2_ROUND_STATE_TYPE_BUY_TIME: 1,
   CS2_ROUND_STATE_TYPE_IN_PROGRESS: 2,
   CS2_ROUND_STATE_TYPE_PAUSED: 3,
-  CS2_ROUND_STATE_TYPE_FINISHED: 4
+  CS2_ROUND_STATE_TYPE_FINISHED: 4,
+  CS2_ROUND_STATE_TYPE_TACTICAL_TIMEOUT: 5
 };
 
 /**

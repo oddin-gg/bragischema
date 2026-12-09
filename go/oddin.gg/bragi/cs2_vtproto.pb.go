@@ -506,6 +506,22 @@ func (m *CS2MapScoreState) CloneVT() *CS2MapScoreState {
 	r := new(CS2MapScoreState)
 	r.HomeScore = m.HomeScore
 	r.AwayScore = m.AwayScore
+	if rhs := m.HomeTimeoutsRemaining; rhs != nil {
+		tmpVal := *rhs
+		r.HomeTimeoutsRemaining = &tmpVal
+	}
+	if rhs := m.AwayTimeoutsRemaining; rhs != nil {
+		tmpVal := *rhs
+		r.AwayTimeoutsRemaining = &tmpVal
+	}
+	if rhs := m.HomeTimeoutsMax; rhs != nil {
+		tmpVal := *rhs
+		r.HomeTimeoutsMax = &tmpVal
+	}
+	if rhs := m.AwayTimeoutsMax; rhs != nil {
+		tmpVal := *rhs
+		r.AwayTimeoutsMax = &tmpVal
+	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
 		copy(r.unknownFields, m.unknownFields)
@@ -645,6 +661,10 @@ func (m *CS2RoundInfoState) CloneVT() *CS2RoundInfoState {
 	if rhs := m.HomeWon; rhs != nil {
 		tmpVal := *rhs
 		r.HomeWon = &tmpVal
+	}
+	if rhs := m.TimeoutTeamUrn; rhs != nil {
+		tmpVal := *rhs
+		r.TimeoutTeamUrn = &tmpVal
 	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
@@ -3109,6 +3129,18 @@ func (this *CS2MapScoreState) EqualVT(that *CS2MapScoreState) bool {
 	if this.AwayScore != that.AwayScore {
 		return false
 	}
+	if p, q := this.HomeTimeoutsRemaining, that.HomeTimeoutsRemaining; (p == nil && q != nil) || (p != nil && (q == nil || *p != *q)) {
+		return false
+	}
+	if p, q := this.AwayTimeoutsRemaining, that.AwayTimeoutsRemaining; (p == nil && q != nil) || (p != nil && (q == nil || *p != *q)) {
+		return false
+	}
+	if p, q := this.HomeTimeoutsMax, that.HomeTimeoutsMax; (p == nil && q != nil) || (p != nil && (q == nil || *p != *q)) {
+		return false
+	}
+	if p, q := this.AwayTimeoutsMax, that.AwayTimeoutsMax; (p == nil && q != nil) || (p != nil && (q == nil || *p != *q)) {
+		return false
+	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
@@ -3359,6 +3391,9 @@ func (this *CS2RoundInfoState) EqualVT(that *CS2RoundInfoState) bool {
 		return false
 	}
 	if p, q := this.HomeWon, that.HomeWon; (p == nil && q != nil) || (p != nil && (q == nil || *p != *q)) {
+		return false
+	}
+	if p, q := this.TimeoutTeamUrn, that.TimeoutTeamUrn; (p == nil && q != nil) || (p != nil && (q == nil || *p != *q)) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)

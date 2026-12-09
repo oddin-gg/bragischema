@@ -178,6 +178,10 @@ message CS2MapInfoState {
 message CS2MapScoreState {
   uint32 home_score = 1;
   uint32 away_score = 2;
+  optional uint32 home_timeouts_remaining = 3;
+  optional uint32 away_timeouts_remaining = 4;
+  optional uint32 home_timeouts_max = 5;
+  optional uint32 away_timeouts_max = 6;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -220,6 +224,7 @@ message CS2RoundInfoState {
   optional string winning_team_urn = 4;
   optional CS2WinReason win_reason = 5;
   optional bool home_won = 6;
+  optional string timeout_team_urn = 7;
 }
 
 message CS2RoundTimeState {
@@ -731,6 +736,7 @@ enum CS2RoundStateType {
   CS2_ROUND_STATE_TYPE_IN_PROGRESS = 2;
   CS2_ROUND_STATE_TYPE_PAUSED = 3;
   CS2_ROUND_STATE_TYPE_FINISHED = 4;
+  CS2_ROUND_STATE_TYPE_TACTICAL_TIMEOUT = 5;
 }
 
 enum CS2WeaponType {
