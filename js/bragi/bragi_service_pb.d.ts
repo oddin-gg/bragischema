@@ -96,6 +96,9 @@ export class MatchEventsFeedMessage extends jspb.Message {
   getDota2(): bragi_dota2_pb.Dota2MatchEvents | undefined;
   setDota2(value?: bragi_dota2_pb.Dota2MatchEvents): void;
 
+  getSourceWatermark(): number;
+  setSourceWatermark(value: number): void;
+
   getPayloadCase(): MatchEventsFeedMessage.PayloadCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): MatchEventsFeedMessage.AsObject;
@@ -111,6 +114,7 @@ export namespace MatchEventsFeedMessage {
   export type AsObject = {
     cs2?: bragi_cs2_pb.CS2MatchEvents.AsObject,
     dota2?: bragi_dota2_pb.Dota2MatchEvents.AsObject,
+    sourceWatermark: number,
   }
 
   export enum PayloadCase {
@@ -727,6 +731,9 @@ export class MatchMessage extends jspb.Message {
   getActiveDataSourceType(): number;
   setActiveDataSourceType(value: number): void;
 
+  getSourceWatermark(): number;
+  setSourceWatermark(value: number): void;
+
   getMessageCase(): MatchMessage.MessageCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): MatchMessage.AsObject;
@@ -753,6 +760,7 @@ export namespace MatchMessage {
     rushMadden?: bragi_rush_madden_pb.RushMaddenMatchMessage.AsObject,
     rushHockey?: bragi_rush_hockey_pb.RushHockeyMatchMessage.AsObject,
     activeDataSourceType: number,
+    sourceWatermark: number,
   }
 
   export enum MessageCase {

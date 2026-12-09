@@ -78,6 +78,9 @@ message MatchEventsFeedMessage {
     CS2MatchEvents cs2 = 1;
     Dota2MatchEvents dota2 = 2;
   }
+
+  // Origin key of the last upstream input this message covers. 0 = unknown.
+  uint64 source_watermark = 3;
 }
 
 message MatchTimelineSportsRequest {
@@ -251,6 +254,9 @@ message MatchMessage {
   }
 
   uint32 active_data_source_type = 10;
+
+  // Origin key of the last upstream input this message covers. 0 = unknown.
+  uint64 source_watermark = 14;
 }
 
 // This oneof joins together all possible (Game)MatchSnapshots. It servers as a helper wrapper for match snapshots, so
