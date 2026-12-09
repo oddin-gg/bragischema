@@ -48,6 +48,7 @@ goog.exportSymbol('proto.bragi.RushBasketballMatchUpdate.Payload.PayloadCase', n
 goog.exportSymbol('proto.bragi.RushBasketballPeriod', null, global);
 goog.exportSymbol('proto.bragi.RushBasketballPeriodPoints', null, global);
 goog.exportSymbol('proto.bragi.RushBasketballPlayerCurrentMapState', null, global);
+goog.exportSymbol('proto.bragi.RushBasketballPossessionSide', null, global);
 goog.exportSymbol('proto.bragi.RushBasketballTeamCurrentMapState', null, global);
 goog.exportSymbol('proto.bragi.RushBasketballTeamCurrentMapStatePartialUpdate', null, global);
 goog.exportSymbol('proto.bragi.RushBasketballTeamCurrentMapStatePartialUpdate.Payload', null, global);
@@ -3072,7 +3073,7 @@ proto.bragi.RushBasketballTimelineEvent.prototype.hasTimestamp = function() {
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.bragi.RushBasketballCurrentMapStatePartialUpdate.oneofGroups_ = [[1,2,3,4,5]];
+proto.bragi.RushBasketballCurrentMapStatePartialUpdate.oneofGroups_ = [[1,2,3,4,5,6]];
 
 /**
  * @enum {number}
@@ -3083,7 +3084,8 @@ proto.bragi.RushBasketballCurrentMapStatePartialUpdate.UpdateCase = {
   SCORE: 2,
   TEAM_CURRENT_MAP_STATE: 3,
   TEAM_CURRENT_MAP_PARTIAL_UPDATE: 4,
-  BALL_POSSESSION: 5
+  BALL_POSSESSION: 5,
+  POSSESSION_SIDE: 6
 };
 
 /**
@@ -3128,7 +3130,8 @@ gameTime: (f = msg.getGameTime()) && proto.bragi.RushBasketballCurrentMapTimeSta
 score: (f = msg.getScore()) && proto.bragi.RushBasketballCurrentMapScoreState.toObject(includeInstance, f),
 teamCurrentMapState: (f = msg.getTeamCurrentMapState()) && proto.bragi.RushBasketballTeamCurrentMapState.toObject(includeInstance, f),
 teamCurrentMapPartialUpdate: (f = msg.getTeamCurrentMapPartialUpdate()) && proto.bragi.RushBasketballTeamCurrentMapStatePartialUpdate.toObject(includeInstance, f),
-ballPossession: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f
+ballPossession: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
+possessionSide: (f = jspb.Message.getField(msg, 6)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -3188,6 +3191,10 @@ proto.bragi.RushBasketballCurrentMapStatePartialUpdate.deserializeBinaryFromRead
     case 5:
       var value = /** @type {!proto.bragi.RushBasketballBallPossession} */ (reader.readEnum());
       msg.setBallPossession(value);
+      break;
+    case 6:
+      var value = /** @type {!proto.bragi.RushBasketballPossessionSide} */ (reader.readEnum());
+      msg.setPossessionSide(value);
       break;
     default:
       reader.skipField();
@@ -3254,6 +3261,13 @@ proto.bragi.RushBasketballCurrentMapStatePartialUpdate.serializeBinaryToWriter =
   if (f != null) {
     writer.writeEnum(
       5,
+      f
+    );
+  }
+  f = /** @type {!proto.bragi.RushBasketballPossessionSide} */ (jspb.Message.getField(message, 6));
+  if (f != null) {
+    writer.writeEnum(
+      6,
       f
     );
   }
@@ -3444,6 +3458,42 @@ proto.bragi.RushBasketballCurrentMapStatePartialUpdate.prototype.hasBallPossessi
 };
 
 
+/**
+ * optional RushBasketballPossessionSide possession_side = 6;
+ * @return {!proto.bragi.RushBasketballPossessionSide}
+ */
+proto.bragi.RushBasketballCurrentMapStatePartialUpdate.prototype.getPossessionSide = function() {
+  return /** @type {!proto.bragi.RushBasketballPossessionSide} */ (jspb.Message.getFieldWithDefault(this, 6, 0));
+};
+
+
+/**
+ * @param {!proto.bragi.RushBasketballPossessionSide} value
+ * @return {!proto.bragi.RushBasketballCurrentMapStatePartialUpdate} returns this
+ */
+proto.bragi.RushBasketballCurrentMapStatePartialUpdate.prototype.setPossessionSide = function(value) {
+  return jspb.Message.setOneofField(this, 6, proto.bragi.RushBasketballCurrentMapStatePartialUpdate.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.bragi.RushBasketballCurrentMapStatePartialUpdate} returns this
+ */
+proto.bragi.RushBasketballCurrentMapStatePartialUpdate.prototype.clearPossessionSide = function() {
+  return jspb.Message.setOneofField(this, 6, proto.bragi.RushBasketballCurrentMapStatePartialUpdate.oneofGroups_[0], undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.RushBasketballCurrentMapStatePartialUpdate.prototype.hasPossessionSide = function() {
+  return jspb.Message.getField(this, 6) != null;
+};
+
+
 
 
 
@@ -3481,7 +3531,8 @@ gameTime: (f = msg.getGameTime()) && proto.bragi.RushBasketballCurrentMapTimeSta
 score: (f = msg.getScore()) && proto.bragi.RushBasketballCurrentMapScoreState.toObject(includeInstance, f),
 mapPaused: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
 teamsMap: (f = msg.getTeamsMap()) ? f.toObject(includeInstance, proto.bragi.RushBasketballTeamCurrentMapState.toObject) : [],
-ballPossession: jspb.Message.getFieldWithDefault(msg, 6, 0)
+ballPossession: jspb.Message.getFieldWithDefault(msg, 6, 0),
+possessionSide: jspb.Message.getFieldWithDefault(msg, 7, 0)
   };
 
   if (includeInstance) {
@@ -3545,6 +3596,10 @@ proto.bragi.RushBasketballCurrentMapState.deserializeBinaryFromReader = function
     case 6:
       var value = /** @type {!proto.bragi.RushBasketballBallPossession} */ (reader.readEnum());
       msg.setBallPossession(value);
+      break;
+    case 7:
+      var value = /** @type {!proto.bragi.RushBasketballPossessionSide} */ (reader.readEnum());
+      msg.setPossessionSide(value);
       break;
     default:
       reader.skipField();
@@ -3613,6 +3668,13 @@ proto.bragi.RushBasketballCurrentMapState.serializeBinaryToWriter = function(mes
   if (f !== 0.0) {
     writer.writeEnum(
       6,
+      f
+    );
+  }
+  f = message.getPossessionSide();
+  if (f !== 0.0) {
+    writer.writeEnum(
+      7,
       f
     );
   }
@@ -3767,6 +3829,24 @@ proto.bragi.RushBasketballCurrentMapState.prototype.getBallPossession = function
  */
 proto.bragi.RushBasketballCurrentMapState.prototype.setBallPossession = function(value) {
   return jspb.Message.setProto3EnumField(this, 6, value);
+};
+
+
+/**
+ * optional RushBasketballPossessionSide possession_side = 7;
+ * @return {!proto.bragi.RushBasketballPossessionSide}
+ */
+proto.bragi.RushBasketballCurrentMapState.prototype.getPossessionSide = function() {
+  return /** @type {!proto.bragi.RushBasketballPossessionSide} */ (jspb.Message.getFieldWithDefault(this, 7, 0));
+};
+
+
+/**
+ * @param {!proto.bragi.RushBasketballPossessionSide} value
+ * @return {!proto.bragi.RushBasketballCurrentMapState} returns this
+ */
+proto.bragi.RushBasketballCurrentMapState.prototype.setPossessionSide = function(value) {
+  return jspb.Message.setProto3EnumField(this, 7, value);
 };
 
 
@@ -5419,6 +5499,15 @@ proto.bragi.RushBasketballBallPossession = {
   RUSH_BASKETBALL_BALL_POSSESSION_UNSPECIFIED: 0,
   RUSH_BASKETBALL_BALL_POSSESSION_LIGHT: 1,
   RUSH_BASKETBALL_BALL_POSSESSION_DARK: 2
+};
+
+/**
+ * @enum {number}
+ */
+proto.bragi.RushBasketballPossessionSide = {
+  RUSH_BASKETBALL_POSSESSION_SIDE_UNSPECIFIED: 0,
+  RUSH_BASKETBALL_POSSESSION_SIDE_HOME: 1,
+  RUSH_BASKETBALL_POSSESSION_SIDE_AWAY: 2
 };
 
 /**

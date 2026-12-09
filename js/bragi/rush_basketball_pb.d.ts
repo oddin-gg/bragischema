@@ -394,6 +394,11 @@ export class RushBasketballCurrentMapStatePartialUpdate extends jspb.Message {
   getBallPossession(): RushBasketballBallPossessionMap[keyof RushBasketballBallPossessionMap];
   setBallPossession(value: RushBasketballBallPossessionMap[keyof RushBasketballBallPossessionMap]): void;
 
+  hasPossessionSide(): boolean;
+  clearPossessionSide(): void;
+  getPossessionSide(): RushBasketballPossessionSideMap[keyof RushBasketballPossessionSideMap];
+  setPossessionSide(value: RushBasketballPossessionSideMap[keyof RushBasketballPossessionSideMap]): void;
+
   getUpdateCase(): RushBasketballCurrentMapStatePartialUpdate.UpdateCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): RushBasketballCurrentMapStatePartialUpdate.AsObject;
@@ -412,6 +417,7 @@ export namespace RushBasketballCurrentMapStatePartialUpdate {
     teamCurrentMapState?: RushBasketballTeamCurrentMapState.AsObject,
     teamCurrentMapPartialUpdate?: RushBasketballTeamCurrentMapStatePartialUpdate.AsObject,
     ballPossession: RushBasketballBallPossessionMap[keyof RushBasketballBallPossessionMap],
+    possessionSide: RushBasketballPossessionSideMap[keyof RushBasketballPossessionSideMap],
   }
 
   export enum UpdateCase {
@@ -421,6 +427,7 @@ export namespace RushBasketballCurrentMapStatePartialUpdate {
     TEAM_CURRENT_MAP_STATE = 3,
     TEAM_CURRENT_MAP_PARTIAL_UPDATE = 4,
     BALL_POSSESSION = 5,
+    POSSESSION_SIDE = 6,
   }
 }
 
@@ -446,6 +453,9 @@ export class RushBasketballCurrentMapState extends jspb.Message {
   getBallPossession(): RushBasketballBallPossessionMap[keyof RushBasketballBallPossessionMap];
   setBallPossession(value: RushBasketballBallPossessionMap[keyof RushBasketballBallPossessionMap]): void;
 
+  getPossessionSide(): RushBasketballPossessionSideMap[keyof RushBasketballPossessionSideMap];
+  setPossessionSide(value: RushBasketballPossessionSideMap[keyof RushBasketballPossessionSideMap]): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): RushBasketballCurrentMapState.AsObject;
   static toObject(includeInstance: boolean, msg: RushBasketballCurrentMapState): RushBasketballCurrentMapState.AsObject;
@@ -464,6 +474,7 @@ export namespace RushBasketballCurrentMapState {
     mapPaused: boolean,
     teamsMap: Array<[string, RushBasketballTeamCurrentMapState.AsObject]>,
     ballPossession: RushBasketballBallPossessionMap[keyof RushBasketballBallPossessionMap],
+    possessionSide: RushBasketballPossessionSideMap[keyof RushBasketballPossessionSideMap],
   }
 }
 
@@ -711,6 +722,14 @@ export interface RushBasketballBallPossessionMap {
 }
 
 export const RushBasketballBallPossession: RushBasketballBallPossessionMap;
+
+export interface RushBasketballPossessionSideMap {
+  RUSH_BASKETBALL_POSSESSION_SIDE_UNSPECIFIED: 0;
+  RUSH_BASKETBALL_POSSESSION_SIDE_HOME: 1;
+  RUSH_BASKETBALL_POSSESSION_SIDE_AWAY: 2;
+}
+
+export const RushBasketballPossessionSide: RushBasketballPossessionSideMap;
 
 export interface RushBasketballEventTypeMap {
   RUSH_BASKETBALL_EVENT_TYPE_UNSPECIFIED: 0;

@@ -369,6 +369,15 @@ func (m *RushBasketballCurrentMapStatePartialUpdate_BallPossession) CloneVT() is
 	return r
 }
 
+func (m *RushBasketballCurrentMapStatePartialUpdate_PossessionSide) CloneVT() isRushBasketballCurrentMapStatePartialUpdate_Update {
+	if m == nil {
+		return (*RushBasketballCurrentMapStatePartialUpdate_PossessionSide)(nil)
+	}
+	r := new(RushBasketballCurrentMapStatePartialUpdate_PossessionSide)
+	r.PossessionSide = m.PossessionSide
+	return r
+}
+
 func (m *RushBasketballCurrentMapState) CloneVT() *RushBasketballCurrentMapState {
 	if m == nil {
 		return (*RushBasketballCurrentMapState)(nil)
@@ -379,6 +388,7 @@ func (m *RushBasketballCurrentMapState) CloneVT() *RushBasketballCurrentMapState
 	r.Score = m.Score.CloneVT()
 	r.MapPaused = m.MapPaused
 	r.BallPossession = m.BallPossession
+	r.PossessionSide = m.PossessionSide
 	if rhs := m.Teams; rhs != nil {
 		tmpContainer := make(map[string]*RushBasketballTeamCurrentMapState, len(rhs))
 		for k, v := range rhs {
@@ -1213,6 +1223,23 @@ func (this *RushBasketballCurrentMapStatePartialUpdate_BallPossession) EqualVT(t
 	return true
 }
 
+func (this *RushBasketballCurrentMapStatePartialUpdate_PossessionSide) EqualVT(thatIface isRushBasketballCurrentMapStatePartialUpdate_Update) bool {
+	that, ok := thatIface.(*RushBasketballCurrentMapStatePartialUpdate_PossessionSide)
+	if !ok {
+		return false
+	}
+	if this == that {
+		return true
+	}
+	if this == nil && that != nil || this != nil && that == nil {
+		return false
+	}
+	if this.PossessionSide != that.PossessionSide {
+		return false
+	}
+	return true
+}
+
 func (this *RushBasketballCurrentMapState) EqualVT(that *RushBasketballCurrentMapState) bool {
 	if this == that {
 		return true
@@ -1252,6 +1279,9 @@ func (this *RushBasketballCurrentMapState) EqualVT(that *RushBasketballCurrentMa
 		}
 	}
 	if this.BallPossession != that.BallPossession {
+		return false
+	}
+	if this.PossessionSide != that.PossessionSide {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
