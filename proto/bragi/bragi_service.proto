@@ -120,6 +120,8 @@ message MatchTimelineRequest {
   optional string tournament_urn = 3;
   optional string match_urn = 4;
   optional string team_name = 5;
+  // Include matches that recently ended (FINISHED / CANCELED) in the response.
+  optional bool include_ended = 6;
 }
 
 message MatchTimelineResponse {
@@ -161,6 +163,8 @@ message MatchTimelineFeedRequest {
   optional string tournament_urn = 3;
   optional string match_urn = 4;
   optional string team_name = 5;
+  // Include matches that recently ended (FINISHED / CANCELED) in the initial timeline message.
+  optional bool include_ended = 6;
 }
 
 message MatchTimelineFeedMessage {

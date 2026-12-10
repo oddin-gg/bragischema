@@ -312,6 +312,11 @@ export class MatchTimelineRequest extends jspb.Message {
   getTeamName(): string;
   setTeamName(value: string): void;
 
+  hasIncludeEnded(): boolean;
+  clearIncludeEnded(): void;
+  getIncludeEnded(): boolean;
+  setIncludeEnded(value: boolean): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): MatchTimelineRequest.AsObject;
   static toObject(includeInstance: boolean, msg: MatchTimelineRequest): MatchTimelineRequest.AsObject;
@@ -329,6 +334,7 @@ export namespace MatchTimelineRequest {
     tournamentUrn: string,
     matchUrn: string,
     teamName: string,
+    includeEnded: boolean,
   }
 }
 
@@ -522,6 +528,11 @@ export class MatchTimelineFeedRequest extends jspb.Message {
   getTeamName(): string;
   setTeamName(value: string): void;
 
+  hasIncludeEnded(): boolean;
+  clearIncludeEnded(): void;
+  getIncludeEnded(): boolean;
+  setIncludeEnded(value: boolean): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): MatchTimelineFeedRequest.AsObject;
   static toObject(includeInstance: boolean, msg: MatchTimelineFeedRequest): MatchTimelineFeedRequest.AsObject;
@@ -539,6 +550,7 @@ export namespace MatchTimelineFeedRequest {
     tournamentUrn: string,
     matchUrn: string,
     teamName: string,
+    includeEnded: boolean,
   }
 }
 
