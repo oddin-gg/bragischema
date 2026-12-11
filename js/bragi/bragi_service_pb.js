@@ -2568,7 +2568,8 @@ liveOnly: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
 sport: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
 tournamentUrn: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
 matchUrn: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
-teamName: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f
+teamName: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
+includeEnded: (f = jspb.Message.getBooleanField(msg, 6)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -2624,6 +2625,10 @@ proto.bragi.MatchTimelineRequest.deserializeBinaryFromReader = function(msg, rea
     case 5:
       var value = /** @type {string} */ (reader.readString());
       msg.setTeamName(value);
+      break;
+    case 6:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setIncludeEnded(value);
       break;
     default:
       reader.skipField();
@@ -2686,6 +2691,13 @@ proto.bragi.MatchTimelineRequest.serializeBinaryToWriter = function(message, wri
   if (f != null) {
     writer.writeString(
       5,
+      f
+    );
+  }
+  f = /** @type {boolean} */ (jspb.Message.getField(message, 6));
+  if (f != null) {
+    writer.writeBool(
+      6,
       f
     );
   }
@@ -2851,6 +2863,42 @@ proto.bragi.MatchTimelineRequest.prototype.clearTeamName = function() {
  */
 proto.bragi.MatchTimelineRequest.prototype.hasTeamName = function() {
   return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional bool include_ended = 6;
+ * @return {boolean}
+ */
+proto.bragi.MatchTimelineRequest.prototype.getIncludeEnded = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 6, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.bragi.MatchTimelineRequest} returns this
+ */
+proto.bragi.MatchTimelineRequest.prototype.setIncludeEnded = function(value) {
+  return jspb.Message.setField(this, 6, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.bragi.MatchTimelineRequest} returns this
+ */
+proto.bragi.MatchTimelineRequest.prototype.clearIncludeEnded = function() {
+  return jspb.Message.setField(this, 6, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.MatchTimelineRequest.prototype.hasIncludeEnded = function() {
+  return jspb.Message.getField(this, 6) != null;
 };
 
 
@@ -4061,7 +4109,8 @@ liveOnly: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
 sport: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
 tournamentUrn: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
 matchUrn: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
-teamName: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f
+teamName: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
+includeEnded: (f = jspb.Message.getBooleanField(msg, 6)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -4117,6 +4166,10 @@ proto.bragi.MatchTimelineFeedRequest.deserializeBinaryFromReader = function(msg,
     case 5:
       var value = /** @type {string} */ (reader.readString());
       msg.setTeamName(value);
+      break;
+    case 6:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setIncludeEnded(value);
       break;
     default:
       reader.skipField();
@@ -4179,6 +4232,13 @@ proto.bragi.MatchTimelineFeedRequest.serializeBinaryToWriter = function(message,
   if (f != null) {
     writer.writeString(
       5,
+      f
+    );
+  }
+  f = /** @type {boolean} */ (jspb.Message.getField(message, 6));
+  if (f != null) {
+    writer.writeBool(
+      6,
       f
     );
   }
@@ -4344,6 +4404,42 @@ proto.bragi.MatchTimelineFeedRequest.prototype.clearTeamName = function() {
  */
 proto.bragi.MatchTimelineFeedRequest.prototype.hasTeamName = function() {
   return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional bool include_ended = 6;
+ * @return {boolean}
+ */
+proto.bragi.MatchTimelineFeedRequest.prototype.getIncludeEnded = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 6, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.bragi.MatchTimelineFeedRequest} returns this
+ */
+proto.bragi.MatchTimelineFeedRequest.prototype.setIncludeEnded = function(value) {
+  return jspb.Message.setField(this, 6, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.bragi.MatchTimelineFeedRequest} returns this
+ */
+proto.bragi.MatchTimelineFeedRequest.prototype.clearIncludeEnded = function() {
+  return jspb.Message.setField(this, 6, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.MatchTimelineFeedRequest.prototype.hasIncludeEnded = function() {
+  return jspb.Message.getField(this, 6) != null;
 };
 
 
