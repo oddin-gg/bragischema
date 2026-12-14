@@ -729,6 +729,7 @@ func (m *MatchSnapshot) CloneVT() *MatchSnapshot {
 	}
 	r := new(MatchSnapshot)
 	r.ActiveDataSourceType = m.ActiveDataSourceType
+	r.SourceWatermark = m.SourceWatermark
 	if m.Snapshot != nil {
 		r.Snapshot = m.Snapshot.(interface {
 			CloneVT() isMatchSnapshot_Snapshot
@@ -2140,6 +2141,9 @@ func (this *MatchSnapshot) EqualVT(that *MatchSnapshot) bool {
 		}
 	}
 	if this.ActiveDataSourceType != that.ActiveDataSourceType {
+		return false
+	}
+	if this.SourceWatermark != that.SourceWatermark {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)

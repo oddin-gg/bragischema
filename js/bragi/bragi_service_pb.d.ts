@@ -839,6 +839,9 @@ export class MatchSnapshot extends jspb.Message {
   getActiveDataSourceType(): number;
   setActiveDataSourceType(value: number): void;
 
+  getSourceWatermark(): number;
+  setSourceWatermark(value: number): void;
+
   getSnapshotCase(): MatchSnapshot.SnapshotCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): MatchSnapshot.AsObject;
@@ -864,6 +867,7 @@ export namespace MatchSnapshot {
     rushMadden?: bragi_rush_madden_pb.RushMaddenMatchSnapshot.AsObject,
     rushHockey?: bragi_rush_hockey_pb.RushHockeyMatchSnapshot.AsObject,
     activeDataSourceType: number,
+    sourceWatermark: number,
   }
 
   export enum SnapshotCase {

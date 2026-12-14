@@ -6073,7 +6073,8 @@ rushCricket: (f = msg.getRushCricket()) && bragi_rush_cricket_pb.RushCricketMatc
 virtualSoccer: (f = msg.getVirtualSoccer()) && bragi_virtual_soccer_pb.VirtualSoccerMatchSnapshot.toObject(includeInstance, f),
 rushMadden: (f = msg.getRushMadden()) && bragi_rush_madden_pb.RushMaddenMatchSnapshot.toObject(includeInstance, f),
 rushHockey: (f = msg.getRushHockey()) && bragi_rush_hockey_pb.RushHockeyMatchSnapshot.toObject(includeInstance, f),
-activeDataSourceType: jspb.Message.getFieldWithDefault(msg, 9, 0)
+activeDataSourceType: jspb.Message.getFieldWithDefault(msg, 9, 0),
+sourceWatermark: jspb.Message.getFieldWithDefault(msg, 13, 0)
   };
 
   if (includeInstance) {
@@ -6168,6 +6169,10 @@ proto.bragi.MatchSnapshot.deserializeBinaryFromReader = function(msg, reader) {
     case 9:
       var value = /** @type {number} */ (reader.readUint32());
       msg.setActiveDataSourceType(value);
+      break;
+    case 13:
+      var value = /** @type {number} */ (reader.readUint64());
+      msg.setSourceWatermark(value);
       break;
     default:
       reader.skipField();
@@ -6290,6 +6295,13 @@ proto.bragi.MatchSnapshot.serializeBinaryToWriter = function(message, writer) {
   if (f !== 0) {
     writer.writeUint32(
       9,
+      f
+    );
+  }
+  f = message.getSourceWatermark();
+  if (f !== 0) {
+    writer.writeUint64(
+      13,
       f
     );
   }
@@ -6718,6 +6730,24 @@ proto.bragi.MatchSnapshot.prototype.getActiveDataSourceType = function() {
  */
 proto.bragi.MatchSnapshot.prototype.setActiveDataSourceType = function(value) {
   return jspb.Message.setProto3IntField(this, 9, value);
+};
+
+
+/**
+ * optional uint64 source_watermark = 13;
+ * @return {number}
+ */
+proto.bragi.MatchSnapshot.prototype.getSourceWatermark = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 13, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.bragi.MatchSnapshot} returns this
+ */
+proto.bragi.MatchSnapshot.prototype.setSourceWatermark = function(value) {
+  return jspb.Message.setProto3IntField(this, 13, value);
 };
 
 
