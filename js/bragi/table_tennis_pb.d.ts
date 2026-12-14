@@ -217,6 +217,11 @@ export class TableTennisMatchStatePartialUpdate extends jspb.Message {
   getScore(): TableTennisMatchScoreState | undefined;
   setScore(value?: TableTennisMatchScoreState): void;
 
+  hasCompletedGames(): boolean;
+  clearCompletedGames(): void;
+  getCompletedGames(): TableTennisCompletedGamesState | undefined;
+  setCompletedGames(value?: TableTennisCompletedGamesState): void;
+
   hasCurrentGameState(): boolean;
   clearCurrentGameState(): void;
   getCurrentGameState(): TableTennisCurrentGameState | undefined;
@@ -246,6 +251,7 @@ export class TableTennisMatchStatePartialUpdate extends jspb.Message {
 export namespace TableTennisMatchStatePartialUpdate {
   export type AsObject = {
     score?: TableTennisMatchScoreState.AsObject,
+    completedGames?: TableTennisCompletedGamesState.AsObject,
     currentGameState?: TableTennisCurrentGameState.AsObject,
     currentGameStatePartialUpdate?: TableTennisCurrentGameStatePartialUpdate.AsObject,
     timeline?: TableTennisTimelineState.AsObject,
@@ -254,9 +260,10 @@ export namespace TableTennisMatchStatePartialUpdate {
   export enum UpdateCase {
     UPDATE_NOT_SET = 0,
     SCORE = 1,
-    CURRENT_GAME_STATE = 2,
-    CURRENT_GAME_STATE_PARTIAL_UPDATE = 3,
-    TIMELINE = 4,
+    COMPLETED_GAMES = 2,
+    CURRENT_GAME_STATE = 3,
+    CURRENT_GAME_STATE_PARTIAL_UPDATE = 4,
+    TIMELINE = 5,
   }
 }
 
@@ -281,6 +288,11 @@ export class TableTennisMatchState extends jspb.Message {
   clearScore(): void;
   getScore(): TableTennisMatchScoreState | undefined;
   setScore(value?: TableTennisMatchScoreState): void;
+
+  hasCompletedGames(): boolean;
+  clearCompletedGames(): void;
+  getCompletedGames(): TableTennisCompletedGamesState | undefined;
+  setCompletedGames(value?: TableTennisCompletedGamesState): void;
 
   getMatchStatus(): bragi_common_pb.MatchStatusTypeMap[keyof bragi_common_pb.MatchStatusTypeMap];
   setMatchStatus(value: bragi_common_pb.MatchStatusTypeMap[keyof bragi_common_pb.MatchStatusTypeMap]): void;
@@ -312,6 +324,7 @@ export namespace TableTennisMatchState {
     homeTeam?: bragi_common_pb.Team.AsObject,
     awayTeam?: bragi_common_pb.Team.AsObject,
     score?: TableTennisMatchScoreState.AsObject,
+    completedGames?: TableTennisCompletedGamesState.AsObject,
     matchStatus: bragi_common_pb.MatchStatusTypeMap[keyof bragi_common_pb.MatchStatusTypeMap],
     timeline?: TableTennisTimelineState.AsObject,
     currentGame?: TableTennisCurrentGameState.AsObject,
@@ -342,6 +355,60 @@ export namespace TableTennisMatchScoreState {
   }
 }
 
+export class TableTennisCompletedGamesState extends jspb.Message {
+  clearGamesList(): void;
+  getGamesList(): Array<TableTennisCompletedGame>;
+  setGamesList(value: Array<TableTennisCompletedGame>): void;
+  addGames(value?: TableTennisCompletedGame, index?: number): TableTennisCompletedGame;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): TableTennisCompletedGamesState.AsObject;
+  static toObject(includeInstance: boolean, msg: TableTennisCompletedGamesState): TableTennisCompletedGamesState.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: TableTennisCompletedGamesState, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): TableTennisCompletedGamesState;
+  static deserializeBinaryFromReader(message: TableTennisCompletedGamesState, reader: jspb.BinaryReader): TableTennisCompletedGamesState;
+}
+
+export namespace TableTennisCompletedGamesState {
+  export type AsObject = {
+    gamesList: Array<TableTennisCompletedGame.AsObject>,
+  }
+}
+
+export class TableTennisCompletedGame extends jspb.Message {
+  getGameNumber(): number;
+  setGameNumber(value: number): void;
+
+  getHomePoints(): number;
+  setHomePoints(value: number): void;
+
+  getAwayPoints(): number;
+  setAwayPoints(value: number): void;
+
+  getWinner(): TableTennisSideMap[keyof TableTennisSideMap];
+  setWinner(value: TableTennisSideMap[keyof TableTennisSideMap]): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): TableTennisCompletedGame.AsObject;
+  static toObject(includeInstance: boolean, msg: TableTennisCompletedGame): TableTennisCompletedGame.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: TableTennisCompletedGame, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): TableTennisCompletedGame;
+  static deserializeBinaryFromReader(message: TableTennisCompletedGame, reader: jspb.BinaryReader): TableTennisCompletedGame;
+}
+
+export namespace TableTennisCompletedGame {
+  export type AsObject = {
+    gameNumber: number,
+    homePoints: number,
+    awayPoints: number,
+    winner: TableTennisSideMap[keyof TableTennisSideMap],
+  }
+}
+
 export class TableTennisCurrentGameStatePartialUpdate extends jspb.Message {
   hasGameNumber(): boolean;
   clearGameNumber(): void;
@@ -355,13 +422,13 @@ export class TableTennisCurrentGameStatePartialUpdate extends jspb.Message {
 
   hasServeSide(): boolean;
   clearServeSide(): void;
-  getServeSide(): TableTennisServeSideMap[keyof TableTennisServeSideMap];
-  setServeSide(value: TableTennisServeSideMap[keyof TableTennisServeSideMap]): void;
+  getServeSide(): TableTennisSideMap[keyof TableTennisSideMap];
+  setServeSide(value: TableTennisSideMap[keyof TableTennisSideMap]): void;
 
   hasFirstServeSide(): boolean;
   clearFirstServeSide(): void;
-  getFirstServeSide(): TableTennisServeSideMap[keyof TableTennisServeSideMap];
-  setFirstServeSide(value: TableTennisServeSideMap[keyof TableTennisServeSideMap]): void;
+  getFirstServeSide(): TableTennisSideMap[keyof TableTennisSideMap];
+  setFirstServeSide(value: TableTennisSideMap[keyof TableTennisSideMap]): void;
 
   hasTeamCurrentGameState(): boolean;
   clearTeamCurrentGameState(): void;
@@ -383,8 +450,8 @@ export namespace TableTennisCurrentGameStatePartialUpdate {
   export type AsObject = {
     gameNumber: number,
     pointsPlayed: number,
-    serveSide: TableTennisServeSideMap[keyof TableTennisServeSideMap],
-    firstServeSide: TableTennisServeSideMap[keyof TableTennisServeSideMap],
+    serveSide: TableTennisSideMap[keyof TableTennisSideMap],
+    firstServeSide: TableTennisSideMap[keyof TableTennisSideMap],
     teamCurrentGameState?: TableTennisTeamCurrentGameState.AsObject,
   }
 
@@ -405,11 +472,11 @@ export class TableTennisCurrentGameState extends jspb.Message {
   getPointsPlayed(): number;
   setPointsPlayed(value: number): void;
 
-  getServeSide(): TableTennisServeSideMap[keyof TableTennisServeSideMap];
-  setServeSide(value: TableTennisServeSideMap[keyof TableTennisServeSideMap]): void;
+  getServeSide(): TableTennisSideMap[keyof TableTennisSideMap];
+  setServeSide(value: TableTennisSideMap[keyof TableTennisSideMap]): void;
 
-  getFirstServeSide(): TableTennisServeSideMap[keyof TableTennisServeSideMap];
-  setFirstServeSide(value: TableTennisServeSideMap[keyof TableTennisServeSideMap]): void;
+  getFirstServeSide(): TableTennisSideMap[keyof TableTennisSideMap];
+  setFirstServeSide(value: TableTennisSideMap[keyof TableTennisSideMap]): void;
 
   getTeamsMap(): jspb.Map<string, TableTennisTeamCurrentGameState>;
   clearTeamsMap(): void;
@@ -427,8 +494,8 @@ export namespace TableTennisCurrentGameState {
   export type AsObject = {
     gameNumber: number,
     pointsPlayed: number,
-    serveSide: TableTennisServeSideMap[keyof TableTennisServeSideMap],
-    firstServeSide: TableTennisServeSideMap[keyof TableTennisServeSideMap],
+    serveSide: TableTennisSideMap[keyof TableTennisSideMap],
+    firstServeSide: TableTennisSideMap[keyof TableTennisSideMap],
     teamsMap: Array<[string, TableTennisTeamCurrentGameState.AsObject]>,
   }
 }
@@ -441,11 +508,6 @@ export class TableTennisTeamCurrentGameState extends jspb.Message {
   clearCurrentGame(): void;
   getCurrentGame(): TableTennisGamePoints | undefined;
   setCurrentGame(value?: TableTennisGamePoints): void;
-
-  clearCompletedGamesList(): void;
-  getCompletedGamesList(): Array<TableTennisCompletedGame>;
-  setCompletedGamesList(value: Array<TableTennisCompletedGame>): void;
-  addCompletedGames(value?: TableTennisCompletedGame, index?: number): TableTennisCompletedGame;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TableTennisTeamCurrentGameState.AsObject;
@@ -461,7 +523,6 @@ export namespace TableTennisTeamCurrentGameState {
   export type AsObject = {
     teamUrn: string,
     currentGame?: TableTennisGamePoints.AsObject,
-    completedGamesList: Array<TableTennisCompletedGame.AsObject>,
   }
 }
 
@@ -486,34 +547,6 @@ export namespace TableTennisGamePoints {
   export type AsObject = {
     gameNumber: number,
     points: number,
-  }
-}
-
-export class TableTennisCompletedGame extends jspb.Message {
-  getGameNumber(): number;
-  setGameNumber(value: number): void;
-
-  getPoints(): number;
-  setPoints(value: number): void;
-
-  getWon(): boolean;
-  setWon(value: boolean): void;
-
-  serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): TableTennisCompletedGame.AsObject;
-  static toObject(includeInstance: boolean, msg: TableTennisCompletedGame): TableTennisCompletedGame.AsObject;
-  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
-  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
-  static serializeBinaryToWriter(message: TableTennisCompletedGame, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): TableTennisCompletedGame;
-  static deserializeBinaryFromReader(message: TableTennisCompletedGame, reader: jspb.BinaryReader): TableTennisCompletedGame;
-}
-
-export namespace TableTennisCompletedGame {
-  export type AsObject = {
-    gameNumber: number,
-    points: number,
-    won: boolean,
   }
 }
 
@@ -577,13 +610,13 @@ export namespace TableTennisTimelineEvent {
   }
 }
 
-export interface TableTennisServeSideMap {
-  TABLE_TENNIS_SERVE_SIDE_UNSPECIFIED: 0;
-  TABLE_TENNIS_SERVE_SIDE_HOME: 1;
-  TABLE_TENNIS_SERVE_SIDE_AWAY: 2;
+export interface TableTennisSideMap {
+  TABLE_TENNIS_SIDE_UNSPECIFIED: 0;
+  TABLE_TENNIS_SIDE_HOME: 1;
+  TABLE_TENNIS_SIDE_AWAY: 2;
 }
 
-export const TableTennisServeSide: TableTennisServeSideMap;
+export const TableTennisSide: TableTennisSideMap;
 
 export interface TableTennisEventTypeMap {
   TABLE_TENNIS_EVENT_TYPE_UNSPECIFIED: 0;

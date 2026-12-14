@@ -51,9 +51,10 @@ message TableTennisMatchStatePartialUpdates {
 message TableTennisMatchStatePartialUpdate {
   oneof update {
     TableTennisMatchScoreState score = 1;
-    TableTennisCurrentGameState current_game_state = 2;
-    TableTennisCurrentGameStatePartialUpdate current_game_state_partial_update = 3;
-    TableTennisTimelineState timeline = 4;
+    TableTennisCompletedGamesState completed_games = 2;
+    TableTennisCurrentGameState current_game_state = 3;
+    TableTennisCurrentGameStatePartialUpdate current_game_state_partial_update = 4;
+    TableTennisTimelineState timeline = 5;
   }
 }
 
@@ -63,9 +64,10 @@ message TableTennisMatchState {
   Team home_team = 3;
   Team away_team = 4;
   TableTennisMatchScoreState score = 5;
-  MatchStatusType match_status = 6;
-  TableTennisTimelineState timeline = 7;
-  TableTennisCurrentGameState current_game = 8;
+  TableTennisCompletedGamesState completed_games = 6;
+  MatchStatusType match_status = 7;
+  TableTennisTimelineState timeline = 8;
+  TableTennisCurrentGameState current_game = 9;
 }
 
 message TableTennisMatchScoreState {
@@ -73,12 +75,23 @@ message TableTennisMatchScoreState {
   uint32 away_score = 2;
 }
 
+message TableTennisCompletedGamesState {
+  repeated TableTennisCompletedGame games = 1;
+}
+
+message TableTennisCompletedGame {
+  uint32 game_number = 1;
+  uint32 home_points = 2;
+  uint32 away_points = 3;
+  TableTennisSide winner = 4;
+}
+
 message TableTennisCurrentGameStatePartialUpdate {
   oneof update {
     uint32 game_number = 1;
     uint32 points_played = 2;
-    TableTennisServeSide serve_side = 3;
-    TableTennisServeSide first_serve_side = 4;
+    TableTennisSide serve_side = 3;
+    TableTennisSide first_serve_side = 4;
     TableTennisTeamCurrentGameState team_current_game_state = 5;
   }
 }
@@ -86,26 +99,19 @@ message TableTennisCurrentGameStatePartialUpdate {
 message TableTennisCurrentGameState {
   uint32 game_number = 1;
   uint32 points_played = 2;
-  TableTennisServeSide serve_side = 3;
-  TableTennisServeSide first_serve_side = 4;
+  TableTennisSide serve_side = 3;
+  TableTennisSide first_serve_side = 4;
   map<string, TableTennisTeamCurrentGameState> teams = 5;
 }
 
 message TableTennisTeamCurrentGameState {
   string team_urn = 1;
   optional TableTennisGamePoints current_game = 2;
-  repeated TableTennisCompletedGame completed_games = 3;
 }
 
 message TableTennisGamePoints {
   uint32 game_number = 1;
   uint32 points = 2;
-}
-
-message TableTennisCompletedGame {
-  uint32 game_number = 1;
-  uint32 points = 2;
-  bool won = 3;
 }
 
 message TableTennisTimelineState {
@@ -120,10 +126,10 @@ message TableTennisTimelineEvent {
   google.protobuf.Timestamp timestamp = 5;
 }
 
-enum TableTennisServeSide {
-  TABLE_TENNIS_SERVE_SIDE_UNSPECIFIED = 0;
-  TABLE_TENNIS_SERVE_SIDE_HOME = 1;
-  TABLE_TENNIS_SERVE_SIDE_AWAY = 2;
+enum TableTennisSide {
+  TABLE_TENNIS_SIDE_UNSPECIFIED = 0;
+  TABLE_TENNIS_SIDE_HOME = 1;
+  TABLE_TENNIS_SIDE_AWAY = 2;
 }
 
 enum TableTennisEventType {

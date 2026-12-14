@@ -216,6 +216,15 @@ func (m *TableTennisMatchStatePartialUpdate_Score) CloneVT() isTableTennisMatchS
 	return r
 }
 
+func (m *TableTennisMatchStatePartialUpdate_CompletedGames) CloneVT() isTableTennisMatchStatePartialUpdate_Update {
+	if m == nil {
+		return (*TableTennisMatchStatePartialUpdate_CompletedGames)(nil)
+	}
+	r := new(TableTennisMatchStatePartialUpdate_CompletedGames)
+	r.CompletedGames = m.CompletedGames.CloneVT()
+	return r
+}
+
 func (m *TableTennisMatchStatePartialUpdate_CurrentGameState) CloneVT() isTableTennisMatchStatePartialUpdate_Update {
 	if m == nil {
 		return (*TableTennisMatchStatePartialUpdate_CurrentGameState)(nil)
@@ -253,6 +262,7 @@ func (m *TableTennisMatchState) CloneVT() *TableTennisMatchState {
 	r.HomeTeam = m.HomeTeam.CloneVT()
 	r.AwayTeam = m.AwayTeam.CloneVT()
 	r.Score = m.Score.CloneVT()
+	r.CompletedGames = m.CompletedGames.CloneVT()
 	r.MatchStatus = m.MatchStatus
 	r.Timeline = m.Timeline.CloneVT()
 	r.CurrentGame = m.CurrentGame.CloneVT()
@@ -282,6 +292,49 @@ func (m *TableTennisMatchScoreState) CloneVT() *TableTennisMatchScoreState {
 }
 
 func (m *TableTennisMatchScoreState) CloneMessageVT() proto.Message {
+	return m.CloneVT()
+}
+
+func (m *TableTennisCompletedGamesState) CloneVT() *TableTennisCompletedGamesState {
+	if m == nil {
+		return (*TableTennisCompletedGamesState)(nil)
+	}
+	r := new(TableTennisCompletedGamesState)
+	if rhs := m.Games; rhs != nil {
+		tmpContainer := make([]*TableTennisCompletedGame, len(rhs))
+		for k, v := range rhs {
+			tmpContainer[k] = v.CloneVT()
+		}
+		r.Games = tmpContainer
+	}
+	if len(m.unknownFields) > 0 {
+		r.unknownFields = make([]byte, len(m.unknownFields))
+		copy(r.unknownFields, m.unknownFields)
+	}
+	return r
+}
+
+func (m *TableTennisCompletedGamesState) CloneMessageVT() proto.Message {
+	return m.CloneVT()
+}
+
+func (m *TableTennisCompletedGame) CloneVT() *TableTennisCompletedGame {
+	if m == nil {
+		return (*TableTennisCompletedGame)(nil)
+	}
+	r := new(TableTennisCompletedGame)
+	r.GameNumber = m.GameNumber
+	r.HomePoints = m.HomePoints
+	r.AwayPoints = m.AwayPoints
+	r.Winner = m.Winner
+	if len(m.unknownFields) > 0 {
+		r.unknownFields = make([]byte, len(m.unknownFields))
+		copy(r.unknownFields, m.unknownFields)
+	}
+	return r
+}
+
+func (m *TableTennisCompletedGame) CloneMessageVT() proto.Message {
 	return m.CloneVT()
 }
 
@@ -385,13 +438,6 @@ func (m *TableTennisTeamCurrentGameState) CloneVT() *TableTennisTeamCurrentGameS
 	r := new(TableTennisTeamCurrentGameState)
 	r.TeamUrn = m.TeamUrn
 	r.CurrentGame = m.CurrentGame.CloneVT()
-	if rhs := m.CompletedGames; rhs != nil {
-		tmpContainer := make([]*TableTennisCompletedGame, len(rhs))
-		for k, v := range rhs {
-			tmpContainer[k] = v.CloneVT()
-		}
-		r.CompletedGames = tmpContainer
-	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
 		copy(r.unknownFields, m.unknownFields)
@@ -418,25 +464,6 @@ func (m *TableTennisGamePoints) CloneVT() *TableTennisGamePoints {
 }
 
 func (m *TableTennisGamePoints) CloneMessageVT() proto.Message {
-	return m.CloneVT()
-}
-
-func (m *TableTennisCompletedGame) CloneVT() *TableTennisCompletedGame {
-	if m == nil {
-		return (*TableTennisCompletedGame)(nil)
-	}
-	r := new(TableTennisCompletedGame)
-	r.GameNumber = m.GameNumber
-	r.Points = m.Points
-	r.Won = m.Won
-	if len(m.unknownFields) > 0 {
-		r.unknownFields = make([]byte, len(m.unknownFields))
-		copy(r.unknownFields, m.unknownFields)
-	}
-	return r
-}
-
-func (m *TableTennisCompletedGame) CloneMessageVT() proto.Message {
 	return m.CloneVT()
 }
 
@@ -827,6 +854,31 @@ func (this *TableTennisMatchStatePartialUpdate_Score) EqualVT(thatIface isTableT
 	return true
 }
 
+func (this *TableTennisMatchStatePartialUpdate_CompletedGames) EqualVT(thatIface isTableTennisMatchStatePartialUpdate_Update) bool {
+	that, ok := thatIface.(*TableTennisMatchStatePartialUpdate_CompletedGames)
+	if !ok {
+		return false
+	}
+	if this == that {
+		return true
+	}
+	if this == nil && that != nil || this != nil && that == nil {
+		return false
+	}
+	if p, q := this.CompletedGames, that.CompletedGames; p != q {
+		if p == nil {
+			p = &TableTennisCompletedGamesState{}
+		}
+		if q == nil {
+			q = &TableTennisCompletedGamesState{}
+		}
+		if !p.EqualVT(q) {
+			return false
+		}
+	}
+	return true
+}
+
 func (this *TableTennisMatchStatePartialUpdate_CurrentGameState) EqualVT(thatIface isTableTennisMatchStatePartialUpdate_Update) bool {
 	that, ok := thatIface.(*TableTennisMatchStatePartialUpdate_CurrentGameState)
 	if !ok {
@@ -923,6 +975,9 @@ func (this *TableTennisMatchState) EqualVT(that *TableTennisMatchState) bool {
 	if !this.Score.EqualVT(that.Score) {
 		return false
 	}
+	if !this.CompletedGames.EqualVT(that.CompletedGames) {
+		return false
+	}
 	if this.MatchStatus != that.MatchStatus {
 		return false
 	}
@@ -959,6 +1014,67 @@ func (this *TableTennisMatchScoreState) EqualVT(that *TableTennisMatchScoreState
 
 func (this *TableTennisMatchScoreState) EqualMessageVT(thatMsg proto.Message) bool {
 	that, ok := thatMsg.(*TableTennisMatchScoreState)
+	if !ok {
+		return false
+	}
+	return this.EqualVT(that)
+}
+func (this *TableTennisCompletedGamesState) EqualVT(that *TableTennisCompletedGamesState) bool {
+	if this == that {
+		return true
+	} else if this == nil || that == nil {
+		return false
+	}
+	if len(this.Games) != len(that.Games) {
+		return false
+	}
+	for i, vx := range this.Games {
+		vy := that.Games[i]
+		if p, q := vx, vy; p != q {
+			if p == nil {
+				p = &TableTennisCompletedGame{}
+			}
+			if q == nil {
+				q = &TableTennisCompletedGame{}
+			}
+			if !p.EqualVT(q) {
+				return false
+			}
+		}
+	}
+	return string(this.unknownFields) == string(that.unknownFields)
+}
+
+func (this *TableTennisCompletedGamesState) EqualMessageVT(thatMsg proto.Message) bool {
+	that, ok := thatMsg.(*TableTennisCompletedGamesState)
+	if !ok {
+		return false
+	}
+	return this.EqualVT(that)
+}
+func (this *TableTennisCompletedGame) EqualVT(that *TableTennisCompletedGame) bool {
+	if this == that {
+		return true
+	} else if this == nil || that == nil {
+		return false
+	}
+	if this.GameNumber != that.GameNumber {
+		return false
+	}
+	if this.HomePoints != that.HomePoints {
+		return false
+	}
+	if this.AwayPoints != that.AwayPoints {
+		return false
+	}
+	if this.Winner != that.Winner {
+		return false
+	}
+	return string(this.unknownFields) == string(that.unknownFields)
+}
+
+func (this *TableTennisCompletedGame) EqualMessageVT(thatMsg proto.Message) bool {
+	that, ok := thatMsg.(*TableTennisCompletedGame)
 	if !ok {
 		return false
 	}
@@ -1145,23 +1261,6 @@ func (this *TableTennisTeamCurrentGameState) EqualVT(that *TableTennisTeamCurren
 	if !this.CurrentGame.EqualVT(that.CurrentGame) {
 		return false
 	}
-	if len(this.CompletedGames) != len(that.CompletedGames) {
-		return false
-	}
-	for i, vx := range this.CompletedGames {
-		vy := that.CompletedGames[i]
-		if p, q := vx, vy; p != q {
-			if p == nil {
-				p = &TableTennisCompletedGame{}
-			}
-			if q == nil {
-				q = &TableTennisCompletedGame{}
-			}
-			if !p.EqualVT(q) {
-				return false
-			}
-		}
-	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
@@ -1189,31 +1288,6 @@ func (this *TableTennisGamePoints) EqualVT(that *TableTennisGamePoints) bool {
 
 func (this *TableTennisGamePoints) EqualMessageVT(thatMsg proto.Message) bool {
 	that, ok := thatMsg.(*TableTennisGamePoints)
-	if !ok {
-		return false
-	}
-	return this.EqualVT(that)
-}
-func (this *TableTennisCompletedGame) EqualVT(that *TableTennisCompletedGame) bool {
-	if this == that {
-		return true
-	} else if this == nil || that == nil {
-		return false
-	}
-	if this.GameNumber != that.GameNumber {
-		return false
-	}
-	if this.Points != that.Points {
-		return false
-	}
-	if this.Won != that.Won {
-		return false
-	}
-	return string(this.unknownFields) == string(that.unknownFields)
-}
-
-func (this *TableTennisCompletedGame) EqualMessageVT(thatMsg proto.Message) bool {
-	that, ok := thatMsg.(*TableTennisCompletedGame)
 	if !ok {
 		return false
 	}
