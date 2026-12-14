@@ -729,6 +729,15 @@ func (m *MatchMessage_RushHockey) CloneVT() isMatchMessage_Message {
 	return r
 }
 
+func (m *MatchMessage_TableTennis) CloneVT() isMatchMessage_Message {
+	if m == nil {
+		return (*MatchMessage_TableTennis)(nil)
+	}
+	r := new(MatchMessage_TableTennis)
+	r.TableTennis = m.TableTennis.CloneVT()
+	return r
+}
+
 func (m *MatchSnapshot) CloneVT() *MatchSnapshot {
 	if m == nil {
 		return (*MatchSnapshot)(nil)
@@ -850,6 +859,15 @@ func (m *MatchSnapshot_RushHockey) CloneVT() isMatchSnapshot_Snapshot {
 	return r
 }
 
+func (m *MatchSnapshot_TableTennis) CloneVT() isMatchSnapshot_Snapshot {
+	if m == nil {
+		return (*MatchSnapshot_TableTennis)(nil)
+	}
+	r := new(MatchSnapshot_TableTennis)
+	r.TableTennis = m.TableTennis.CloneVT()
+	return r
+}
+
 func (m *MatchState) CloneVT() *MatchState {
 	if m == nil {
 		return (*MatchState)(nil)
@@ -965,6 +983,15 @@ func (m *MatchState_RushHockey) CloneVT() isMatchState_State {
 	}
 	r := new(MatchState_RushHockey)
 	r.RushHockey = m.RushHockey.CloneVT()
+	return r
+}
+
+func (m *MatchState_TableTennis) CloneVT() isMatchState_State {
+	if m == nil {
+		return (*MatchState_TableTennis)(nil)
+	}
+	r := new(MatchState_TableTennis)
+	r.TableTennis = m.TableTennis.CloneVT()
 	return r
 }
 
@@ -2127,6 +2154,31 @@ func (this *MatchMessage_RushHockey) EqualVT(thatIface isMatchMessage_Message) b
 	return true
 }
 
+func (this *MatchMessage_TableTennis) EqualVT(thatIface isMatchMessage_Message) bool {
+	that, ok := thatIface.(*MatchMessage_TableTennis)
+	if !ok {
+		return false
+	}
+	if this == that {
+		return true
+	}
+	if this == nil && that != nil || this != nil && that == nil {
+		return false
+	}
+	if p, q := this.TableTennis, that.TableTennis; p != q {
+		if p == nil {
+			p = &TableTennisMatchMessage{}
+		}
+		if q == nil {
+			q = &TableTennisMatchMessage{}
+		}
+		if !p.EqualVT(q) {
+			return false
+		}
+	}
+	return true
+}
+
 func (this *MatchSnapshot) EqualVT(that *MatchSnapshot) bool {
 	if this == that {
 		return true
@@ -2433,6 +2485,31 @@ func (this *MatchSnapshot_RushHockey) EqualVT(thatIface isMatchSnapshot_Snapshot
 	return true
 }
 
+func (this *MatchSnapshot_TableTennis) EqualVT(thatIface isMatchSnapshot_Snapshot) bool {
+	that, ok := thatIface.(*MatchSnapshot_TableTennis)
+	if !ok {
+		return false
+	}
+	if this == that {
+		return true
+	}
+	if this == nil && that != nil || this != nil && that == nil {
+		return false
+	}
+	if p, q := this.TableTennis, that.TableTennis; p != q {
+		if p == nil {
+			p = &TableTennisMatchSnapshot{}
+		}
+		if q == nil {
+			q = &TableTennisMatchSnapshot{}
+		}
+		if !p.EqualVT(q) {
+			return false
+		}
+	}
+	return true
+}
+
 func (this *MatchState) EqualVT(that *MatchState) bool {
 	if this == that {
 		return true
@@ -2726,6 +2803,31 @@ func (this *MatchState_RushHockey) EqualVT(thatIface isMatchState_State) bool {
 		}
 		if q == nil {
 			q = &RushHockeyMatchState{}
+		}
+		if !p.EqualVT(q) {
+			return false
+		}
+	}
+	return true
+}
+
+func (this *MatchState_TableTennis) EqualVT(thatIface isMatchState_State) bool {
+	that, ok := thatIface.(*MatchState_TableTennis)
+	if !ok {
+		return false
+	}
+	if this == that {
+		return true
+	}
+	if this == nil && that != nil || this != nil && that == nil {
+		return false
+	}
+	if p, q := this.TableTennis, that.TableTennis; p != q {
+		if p == nil {
+			p = &TableTennisMatchState{}
+		}
+		if q == nil {
+			q = &TableTennisMatchState{}
 		}
 		if !p.EqualVT(q) {
 			return false

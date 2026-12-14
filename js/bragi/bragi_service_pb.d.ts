@@ -14,6 +14,7 @@ import * as bragi_rush_cricket_pb from "../bragi/rush_cricket_pb";
 import * as bragi_virtual_soccer_pb from "../bragi/virtual_soccer_pb";
 import * as bragi_rush_madden_pb from "../bragi/rush_madden_pb";
 import * as bragi_rush_hockey_pb from "../bragi/rush_hockey_pb";
+import * as bragi_table_tennis_pb from "../bragi/table_tennis_pb";
 
 export class TeamProfileRequest extends jspb.Message {
   getTeamUrn(): string;
@@ -736,6 +737,11 @@ export class MatchMessage extends jspb.Message {
   getRushHockey(): bragi_rush_hockey_pb.RushHockeyMatchMessage | undefined;
   setRushHockey(value?: bragi_rush_hockey_pb.RushHockeyMatchMessage): void;
 
+  hasTableTennis(): boolean;
+  clearTableTennis(): void;
+  getTableTennis(): bragi_table_tennis_pb.TableTennisMatchMessage | undefined;
+  setTableTennis(value?: bragi_table_tennis_pb.TableTennisMatchMessage): void;
+
   getActiveDataSourceType(): number;
   setActiveDataSourceType(value: number): void;
 
@@ -764,6 +770,7 @@ export namespace MatchMessage {
     virtualSoccer?: bragi_virtual_soccer_pb.VirtualSoccerMatchMessage.AsObject,
     rushMadden?: bragi_rush_madden_pb.RushMaddenMatchMessage.AsObject,
     rushHockey?: bragi_rush_hockey_pb.RushHockeyMatchMessage.AsObject,
+    tableTennis?: bragi_table_tennis_pb.TableTennisMatchMessage.AsObject,
     activeDataSourceType: number,
   }
 
@@ -781,6 +788,7 @@ export namespace MatchMessage {
     VIRTUAL_SOCCER = 11,
     RUSH_MADDEN = 12,
     RUSH_HOCKEY = 13,
+    TABLE_TENNIS = 14,
   }
 }
 
@@ -840,6 +848,11 @@ export class MatchSnapshot extends jspb.Message {
   getRushHockey(): bragi_rush_hockey_pb.RushHockeyMatchSnapshot | undefined;
   setRushHockey(value?: bragi_rush_hockey_pb.RushHockeyMatchSnapshot): void;
 
+  hasTableTennis(): boolean;
+  clearTableTennis(): void;
+  getTableTennis(): bragi_table_tennis_pb.TableTennisMatchSnapshot | undefined;
+  setTableTennis(value?: bragi_table_tennis_pb.TableTennisMatchSnapshot): void;
+
   getActiveDataSourceType(): number;
   setActiveDataSourceType(value: number): void;
 
@@ -867,6 +880,7 @@ export namespace MatchSnapshot {
     virtualSoccer?: bragi_virtual_soccer_pb.VirtualSoccerMatchSnapshot.AsObject,
     rushMadden?: bragi_rush_madden_pb.RushMaddenMatchSnapshot.AsObject,
     rushHockey?: bragi_rush_hockey_pb.RushHockeyMatchSnapshot.AsObject,
+    tableTennis?: bragi_table_tennis_pb.TableTennisMatchSnapshot.AsObject,
     activeDataSourceType: number,
   }
 
@@ -883,6 +897,7 @@ export namespace MatchSnapshot {
     VIRTUAL_SOCCER = 10,
     RUSH_MADDEN = 11,
     RUSH_HOCKEY = 12,
+    TABLE_TENNIS = 13,
   }
 }
 
@@ -942,6 +957,11 @@ export class MatchState extends jspb.Message {
   getRushHockey(): bragi_rush_hockey_pb.RushHockeyMatchState | undefined;
   setRushHockey(value?: bragi_rush_hockey_pb.RushHockeyMatchState): void;
 
+  hasTableTennis(): boolean;
+  clearTableTennis(): void;
+  getTableTennis(): bragi_table_tennis_pb.TableTennisMatchState | undefined;
+  setTableTennis(value?: bragi_table_tennis_pb.TableTennisMatchState): void;
+
   getStateCase(): MatchState.StateCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): MatchState.AsObject;
@@ -966,6 +986,7 @@ export namespace MatchState {
     virtualSoccer?: bragi_virtual_soccer_pb.VirtualSoccerMatchState.AsObject,
     rushMadden?: bragi_rush_madden_pb.RushMaddenMatchState.AsObject,
     rushHockey?: bragi_rush_hockey_pb.RushHockeyMatchState.AsObject,
+    tableTennis?: bragi_table_tennis_pb.TableTennisMatchState.AsObject,
   }
 
   export enum StateCase {
@@ -981,6 +1002,7 @@ export namespace MatchState {
     VIRTUAL_SOCCER = 9,
     RUSH_MADDEN = 10,
     RUSH_HOCKEY = 11,
+    TABLE_TENNIS = 12,
   }
 }
 

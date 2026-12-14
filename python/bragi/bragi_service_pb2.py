@@ -34,9 +34,10 @@ from bragi_schema.bragi import rush_cricket_pb2 as bragi_dot_rush__cricket__pb2
 from bragi_schema.bragi import virtual_soccer_pb2 as bragi_dot_virtual__soccer__pb2
 from bragi_schema.bragi import rush_madden_pb2 as bragi_dot_rush__madden__pb2
 from bragi_schema.bragi import rush_hockey_pb2 as bragi_dot_rush__hockey__pb2
+from bragi_schema.bragi import table_tennis_pb2 as bragi_dot_table__tennis__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x19\x62ragi/bragi_service.proto\x12\x05\x62ragi\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x12\x62ragi/common.proto\x1a\x0f\x62ragi/cs2.proto\x1a\x11\x62ragi/dota2.proto\x1a\x17\x62ragi/rush_soccer.proto\x1a\x0f\x62ragi/lol.proto\x1a\x1b\x62ragi/rush_basketball.proto\x1a\x14\x62ragi/valorant.proto\x1a\x18\x62ragi/rush_cricket.proto\x1a\x1a\x62ragi/virtual_soccer.proto\x1a\x17\x62ragi/rush_madden.proto\x1a\x17\x62ragi/rush_hockey.proto\"&\n\x12TeamProfileRequest\x12\x10\n\x08team_urn\x18\x01 \x01(\t\"7\n\x13TeamProfileResponse\x12 \n\x04team\x18\x01 \x01(\x0b\x32\x12.bragi.TeamProfile\"J\n\x16MatchEventsFeedRequest\x12\x1c\n\x06sports\x18\x01 \x03(\x0e\x32\x0c.bragi.Sport\x12\x12\n\nmatch_urns\x18\x02 \x03(\t\"s\n\x16MatchEventsFeedMessage\x12$\n\x03\x63s2\x18\x01 \x01(\x0b\x32\x15.bragi.CS2MatchEventsH\x00\x12(\n\x05\x64ota2\x18\x02 \x01(\x0b\x32\x17.bragi.Dota2MatchEventsH\x00\x42\t\n\x07payload\"/\n\x1aMatchTimelineSportsRequest\x12\x11\n\tlive_only\x18\x01 \x01(\x08\"\xd4\x01\n\x1bMatchTimelineSportsResponse\x12\x42\n\x06sports\x18\x01 \x03(\x0b\x32\x32.bragi.MatchTimelineSportsResponse.SportMatchCount\x1aq\n\x0fSportMatchCount\x12\x1b\n\x05sport\x18\x01 \x01(\x0e\x32\x0c.bragi.Sport\x12\x13\n\x0bmatch_count\x18\x02 \x01(\r\x12,\n\tsubsports\x18\x03 \x03(\x0b\x32\x19.bragi.SubsportMatchCount\"L\n\x12SubsportMatchCount\x12!\n\x08subsport\x18\x01 \x01(\x0e\x32\x0f.bragi.Subsport\x12\x13\n\x0bmatch_count\x18\x02 \x01(\r\"Q\n\x1fMatchTimelineTournamentsRequest\x12\x11\n\tlive_only\x18\x01 \x01(\x08\x12\x1b\n\x05sport\x18\x02 \x01(\x0e\x32\x0c.bragi.Sport\"\xc9\x01\n MatchTimelineTournamentsResponse\x12Q\n\x0btournaments\x18\x01 \x03(\x0b\x32<.bragi.MatchTimelineTournamentsResponse.TournamentMatchCount\x1aR\n\x14TournamentMatchCount\x12%\n\ntournament\x18\x01 \x01(\x0b\x32\x11.bragi.Tournament\x12\x13\n\x0bmatch_count\x18\x02 \x01(\r\"\xff\x01\n\x14MatchTimelineRequest\x12\x11\n\tlive_only\x18\x01 \x01(\x08\x12 \n\x05sport\x18\x02 \x01(\x0e\x32\x0c.bragi.SportH\x00\x88\x01\x01\x12\x1b\n\x0etournament_urn\x18\x03 \x01(\tH\x01\x88\x01\x01\x12\x16\n\tmatch_urn\x18\x04 \x01(\tH\x02\x88\x01\x01\x12\x16\n\tteam_name\x18\x05 \x01(\tH\x03\x88\x01\x01\x12\x1a\n\rinclude_ended\x18\x06 \x01(\x08H\x04\x88\x01\x01\x42\x08\n\x06_sportB\x11\n\x0f_tournament_urnB\x0c\n\n_match_urnB\x0c\n\n_team_nameB\x10\n\x0e_include_ended\"6\n\x15MatchTimelineResponse\x12\x1d\n\x07matches\x18\x01 \x03(\x0b\x32\x0c.bragi.Match\"3\n\x1eMatchTimelineSportsFeedRequest\x12\x11\n\tlive_only\x18\x01 \x01(\x08\"\xdc\x01\n\x1fMatchTimelineSportsFeedResponse\x12\x46\n\x06sports\x18\x01 \x03(\x0b\x32\x36.bragi.MatchTimelineSportsFeedResponse.SportMatchCount\x1aq\n\x0fSportMatchCount\x12\x1b\n\x05sport\x18\x01 \x01(\x0e\x32\x0c.bragi.Sport\x12\x13\n\x0bmatch_count\x18\x02 \x01(\r\x12,\n\tsubsports\x18\x03 \x03(\x0b\x32\x19.bragi.SubsportMatchCount\"U\n#MatchTimelineTournamentsFeedRequest\x12\x11\n\tlive_only\x18\x01 \x01(\x08\x12\x1b\n\x05sport\x18\x02 \x01(\x0e\x32\x0c.bragi.Sport\"\xd1\x01\n$MatchTimelineTournamentsFeedResponse\x12U\n\x0btournaments\x18\x01 \x03(\x0b\x32@.bragi.MatchTimelineTournamentsFeedResponse.TournamentMatchCount\x1aR\n\x14TournamentMatchCount\x12%\n\ntournament\x18\x01 \x01(\x0b\x32\x11.bragi.Tournament\x12\x13\n\x0bmatch_count\x18\x02 \x01(\r\"\x83\x02\n\x18MatchTimelineFeedRequest\x12\x11\n\tlive_only\x18\x01 \x01(\x08\x12 \n\x05sport\x18\x02 \x01(\x0e\x32\x0c.bragi.SportH\x00\x88\x01\x01\x12\x1b\n\x0etournament_urn\x18\x03 \x01(\tH\x01\x88\x01\x01\x12\x16\n\tmatch_urn\x18\x04 \x01(\tH\x02\x88\x01\x01\x12\x16\n\tteam_name\x18\x05 \x01(\tH\x03\x88\x01\x01\x12\x1a\n\rinclude_ended\x18\x06 \x01(\x08H\x04\x88\x01\x01\x42\x08\n\x06_sportB\x11\n\x0f_tournament_urnB\x0c\n\n_match_urnB\x0c\n\n_team_nameB\x10\n\x0e_include_ended\"\xa0\x01\n\x18MatchTimelineFeedMessage\x12)\n\tkeepalive\x18\x01 \x01(\x0b\x32\x10.bragi.KeepAliveB\x02\x18\x01H\x00\x12(\n\x08timeline\x18\x02 \x01(\x0b\x32\x14.bragi.MatchTimelineH\x00\x12$\n\x0cmatch_update\x18\x03 \x01(\x0b\x32\x0c.bragi.MatchH\x00\x42\t\n\x07payload\"O\n\x13LiveDataFeedRequest\x12.\n\x05\x61\x66ter\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampH\x00\x88\x01\x01\x42\x08\n\x06_after\"q\n\x13LiveDataFeedMessage\x12)\n\tkeepalive\x18\x01 \x01(\x0b\x32\x10.bragi.KeepAliveB\x02\x18\x01H\x00\x12$\n\x05match\x18\x02 \x01(\x0b\x32\x13.bragi.MatchMessageH\x00\x42\t\n\x07message\":\n\tKeepAlive\x12-\n\ttimestamp\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\"\x98\x05\n\x0cMatchMessage\x12\x31\n\x0c\x61nnouncement\x18\x01 \x01(\x0b\x32\x19.bragi.AnnouncementUpdateH\x00\x12%\n\x03\x63s2\x18\x02 \x01(\x0b\x32\x16.bragi.CS2MatchMessageH\x00\x12+\n\tcs2_duels\x18\x03 \x01(\x0b\x32\x16.bragi.CS2MatchMessageH\x00\x12)\n\x05\x64ota2\x18\x04 \x01(\x0b\x32\x18.bragi.Dota2MatchMessageH\x00\x12\x34\n\x0brush_soccer\x18\x05 \x01(\x0b\x32\x1d.bragi.RushSoccerMatchMessageH\x00\x12%\n\x03lol\x18\x06 \x01(\x0b\x32\x16.bragi.LolMatchMessageH\x00\x12<\n\x0frush_basketball\x18\x07 \x01(\x0b\x32!.bragi.RushBasketballMatchMessageH\x00\x12/\n\x08valorant\x18\x08 \x01(\x0b\x32\x1b.bragi.ValorantMatchMessageH\x00\x12\x36\n\x0crush_cricket\x18\t \x01(\x0b\x32\x1e.bragi.RushCricketMatchMessageH\x00\x12:\n\x0evirtual_soccer\x18\x0b \x01(\x0b\x32 .bragi.VirtualSoccerMatchMessageH\x00\x12\x34\n\x0brush_madden\x18\x0c \x01(\x0b\x32\x1d.bragi.RushMaddenMatchMessageH\x00\x12\x34\n\x0brush_hockey\x18\r \x01(\x0b\x32\x1d.bragi.RushHockeyMatchMessageH\x00\x12\x1f\n\x17\x61\x63tive_data_source_type\x18\n \x01(\rB\t\n\x07message\"\xf2\x04\n\rMatchSnapshot\x12&\n\x03\x63s2\x18\x01 \x01(\x0b\x32\x17.bragi.CS2MatchSnapshotH\x00\x12,\n\tcs2_duels\x18\x02 \x01(\x0b\x32\x17.bragi.CS2MatchSnapshotH\x00\x12*\n\x05\x64ota2\x18\x03 \x01(\x0b\x32\x19.bragi.Dota2MatchSnapshotH\x00\x12\x35\n\x0brush_soccer\x18\x04 \x01(\x0b\x32\x1e.bragi.RushSoccerMatchSnapshotH\x00\x12&\n\x03lol\x18\x05 \x01(\x0b\x32\x17.bragi.LolMatchSnapshotH\x00\x12=\n\x0frush_basketball\x18\x06 \x01(\x0b\x32\".bragi.RushBasketballMatchSnapshotH\x00\x12\x30\n\x08valorant\x18\x07 \x01(\x0b\x32\x1c.bragi.ValorantMatchSnapshotH\x00\x12\x37\n\x0crush_cricket\x18\x08 \x01(\x0b\x32\x1f.bragi.RushCricketMatchSnapshotH\x00\x12;\n\x0evirtual_soccer\x18\n \x01(\x0b\x32!.bragi.VirtualSoccerMatchSnapshotH\x00\x12\x35\n\x0brush_madden\x18\x0b \x01(\x0b\x32\x1e.bragi.RushMaddenMatchSnapshotH\x00\x12\x35\n\x0brush_hockey\x18\x0c \x01(\x0b\x32\x1e.bragi.RushHockeyMatchSnapshotH\x00\x12\x1f\n\x17\x61\x63tive_data_source_type\x18\t \x01(\rB\n\n\x08snapshot\"\xaa\x04\n\nMatchState\x12#\n\x03\x63s2\x18\x01 \x01(\x0b\x32\x14.bragi.CS2MatchStateH\x00\x12)\n\tcs2_duels\x18\x02 \x01(\x0b\x32\x14.bragi.CS2MatchStateH\x00\x12\'\n\x05\x64ota2\x18\x03 \x01(\x0b\x32\x16.bragi.Dota2MatchStateH\x00\x12\x32\n\x0brush_soccer\x18\x04 \x01(\x0b\x32\x1b.bragi.RushSoccerMatchStateH\x00\x12#\n\x03lol\x18\x05 \x01(\x0b\x32\x14.bragi.LolMatchStateH\x00\x12:\n\x0frush_basketball\x18\x06 \x01(\x0b\x32\x1f.bragi.RushBasketballMatchStateH\x00\x12-\n\x08valorant\x18\x07 \x01(\x0b\x32\x19.bragi.ValorantMatchStateH\x00\x12\x34\n\x0crush_cricket\x18\x08 \x01(\x0b\x32\x1c.bragi.RushCricketMatchStateH\x00\x12\x38\n\x0evirtual_soccer\x18\t \x01(\x0b\x32\x1e.bragi.VirtualSoccerMatchStateH\x00\x12\x32\n\x0brush_madden\x18\n \x01(\x0b\x32\x1b.bragi.RushMaddenMatchStateH\x00\x12\x32\n\x0brush_hockey\x18\x0b \x01(\x0b\x32\x1b.bragi.RushHockeyMatchStateH\x00\x42\x07\n\x05state2\xd3\x06\n\x05\x42ragi\x12^\n\x13MatchTimelineSports\x12!.bragi.MatchTimelineSportsRequest\x1a\".bragi.MatchTimelineSportsResponse\"\x00\x12m\n\x18MatchTimelineTournaments\x12&.bragi.MatchTimelineTournamentsRequest\x1a\'.bragi.MatchTimelineTournamentsResponse\"\x00\x12L\n\rMatchTimeline\x12\x1b.bragi.MatchTimelineRequest\x1a\x1c.bragi.MatchTimelineResponse\"\x00\x12\x46\n\x0bTeamProfile\x12\x19.bragi.TeamProfileRequest\x1a\x1a.bragi.TeamProfileResponse\"\x00\x12l\n\x17MatchTimelineSportsFeed\x12%.bragi.MatchTimelineSportsFeedRequest\x1a&.bragi.MatchTimelineSportsFeedResponse\"\x00\x30\x01\x12{\n\x1cMatchTimelineTournamentsFeed\x12*.bragi.MatchTimelineTournamentsFeedRequest\x1a+.bragi.MatchTimelineTournamentsFeedResponse\"\x00\x30\x01\x12Y\n\x11MatchTimelineFeed\x12\x1f.bragi.MatchTimelineFeedRequest\x1a\x1f.bragi.MatchTimelineFeedMessage\"\x00\x30\x01\x12J\n\x0cLiveDataFeed\x12\x1a.bragi.LiveDataFeedRequest\x1a\x1a.bragi.LiveDataFeedMessage\"\x00\x30\x01\x12S\n\x0fMatchEventsFeed\x12\x1d.bragi.MatchEventsFeedRequest\x1a\x1d.bragi.MatchEventsFeedMessage\"\x00\x30\x01\x42!\n\x0f\x63om.oddin.bragiZ\x0eoddin.gg/bragib\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x19\x62ragi/bragi_service.proto\x12\x05\x62ragi\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x12\x62ragi/common.proto\x1a\x0f\x62ragi/cs2.proto\x1a\x11\x62ragi/dota2.proto\x1a\x17\x62ragi/rush_soccer.proto\x1a\x0f\x62ragi/lol.proto\x1a\x1b\x62ragi/rush_basketball.proto\x1a\x14\x62ragi/valorant.proto\x1a\x18\x62ragi/rush_cricket.proto\x1a\x1a\x62ragi/virtual_soccer.proto\x1a\x17\x62ragi/rush_madden.proto\x1a\x17\x62ragi/rush_hockey.proto\x1a\x18\x62ragi/table_tennis.proto\"&\n\x12TeamProfileRequest\x12\x10\n\x08team_urn\x18\x01 \x01(\t\"7\n\x13TeamProfileResponse\x12 \n\x04team\x18\x01 \x01(\x0b\x32\x12.bragi.TeamProfile\"J\n\x16MatchEventsFeedRequest\x12\x1c\n\x06sports\x18\x01 \x03(\x0e\x32\x0c.bragi.Sport\x12\x12\n\nmatch_urns\x18\x02 \x03(\t\"s\n\x16MatchEventsFeedMessage\x12$\n\x03\x63s2\x18\x01 \x01(\x0b\x32\x15.bragi.CS2MatchEventsH\x00\x12(\n\x05\x64ota2\x18\x02 \x01(\x0b\x32\x17.bragi.Dota2MatchEventsH\x00\x42\t\n\x07payload\"/\n\x1aMatchTimelineSportsRequest\x12\x11\n\tlive_only\x18\x01 \x01(\x08\"\xd4\x01\n\x1bMatchTimelineSportsResponse\x12\x42\n\x06sports\x18\x01 \x03(\x0b\x32\x32.bragi.MatchTimelineSportsResponse.SportMatchCount\x1aq\n\x0fSportMatchCount\x12\x1b\n\x05sport\x18\x01 \x01(\x0e\x32\x0c.bragi.Sport\x12\x13\n\x0bmatch_count\x18\x02 \x01(\r\x12,\n\tsubsports\x18\x03 \x03(\x0b\x32\x19.bragi.SubsportMatchCount\"L\n\x12SubsportMatchCount\x12!\n\x08subsport\x18\x01 \x01(\x0e\x32\x0f.bragi.Subsport\x12\x13\n\x0bmatch_count\x18\x02 \x01(\r\"Q\n\x1fMatchTimelineTournamentsRequest\x12\x11\n\tlive_only\x18\x01 \x01(\x08\x12\x1b\n\x05sport\x18\x02 \x01(\x0e\x32\x0c.bragi.Sport\"\xc9\x01\n MatchTimelineTournamentsResponse\x12Q\n\x0btournaments\x18\x01 \x03(\x0b\x32<.bragi.MatchTimelineTournamentsResponse.TournamentMatchCount\x1aR\n\x14TournamentMatchCount\x12%\n\ntournament\x18\x01 \x01(\x0b\x32\x11.bragi.Tournament\x12\x13\n\x0bmatch_count\x18\x02 \x01(\r\"\xff\x01\n\x14MatchTimelineRequest\x12\x11\n\tlive_only\x18\x01 \x01(\x08\x12 \n\x05sport\x18\x02 \x01(\x0e\x32\x0c.bragi.SportH\x00\x88\x01\x01\x12\x1b\n\x0etournament_urn\x18\x03 \x01(\tH\x01\x88\x01\x01\x12\x16\n\tmatch_urn\x18\x04 \x01(\tH\x02\x88\x01\x01\x12\x16\n\tteam_name\x18\x05 \x01(\tH\x03\x88\x01\x01\x12\x1a\n\rinclude_ended\x18\x06 \x01(\x08H\x04\x88\x01\x01\x42\x08\n\x06_sportB\x11\n\x0f_tournament_urnB\x0c\n\n_match_urnB\x0c\n\n_team_nameB\x10\n\x0e_include_ended\"6\n\x15MatchTimelineResponse\x12\x1d\n\x07matches\x18\x01 \x03(\x0b\x32\x0c.bragi.Match\"3\n\x1eMatchTimelineSportsFeedRequest\x12\x11\n\tlive_only\x18\x01 \x01(\x08\"\xdc\x01\n\x1fMatchTimelineSportsFeedResponse\x12\x46\n\x06sports\x18\x01 \x03(\x0b\x32\x36.bragi.MatchTimelineSportsFeedResponse.SportMatchCount\x1aq\n\x0fSportMatchCount\x12\x1b\n\x05sport\x18\x01 \x01(\x0e\x32\x0c.bragi.Sport\x12\x13\n\x0bmatch_count\x18\x02 \x01(\r\x12,\n\tsubsports\x18\x03 \x03(\x0b\x32\x19.bragi.SubsportMatchCount\"U\n#MatchTimelineTournamentsFeedRequest\x12\x11\n\tlive_only\x18\x01 \x01(\x08\x12\x1b\n\x05sport\x18\x02 \x01(\x0e\x32\x0c.bragi.Sport\"\xd1\x01\n$MatchTimelineTournamentsFeedResponse\x12U\n\x0btournaments\x18\x01 \x03(\x0b\x32@.bragi.MatchTimelineTournamentsFeedResponse.TournamentMatchCount\x1aR\n\x14TournamentMatchCount\x12%\n\ntournament\x18\x01 \x01(\x0b\x32\x11.bragi.Tournament\x12\x13\n\x0bmatch_count\x18\x02 \x01(\r\"\x83\x02\n\x18MatchTimelineFeedRequest\x12\x11\n\tlive_only\x18\x01 \x01(\x08\x12 \n\x05sport\x18\x02 \x01(\x0e\x32\x0c.bragi.SportH\x00\x88\x01\x01\x12\x1b\n\x0etournament_urn\x18\x03 \x01(\tH\x01\x88\x01\x01\x12\x16\n\tmatch_urn\x18\x04 \x01(\tH\x02\x88\x01\x01\x12\x16\n\tteam_name\x18\x05 \x01(\tH\x03\x88\x01\x01\x12\x1a\n\rinclude_ended\x18\x06 \x01(\x08H\x04\x88\x01\x01\x42\x08\n\x06_sportB\x11\n\x0f_tournament_urnB\x0c\n\n_match_urnB\x0c\n\n_team_nameB\x10\n\x0e_include_ended\"\xa0\x01\n\x18MatchTimelineFeedMessage\x12)\n\tkeepalive\x18\x01 \x01(\x0b\x32\x10.bragi.KeepAliveB\x02\x18\x01H\x00\x12(\n\x08timeline\x18\x02 \x01(\x0b\x32\x14.bragi.MatchTimelineH\x00\x12$\n\x0cmatch_update\x18\x03 \x01(\x0b\x32\x0c.bragi.MatchH\x00\x42\t\n\x07payload\"O\n\x13LiveDataFeedRequest\x12.\n\x05\x61\x66ter\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampH\x00\x88\x01\x01\x42\x08\n\x06_after\"q\n\x13LiveDataFeedMessage\x12)\n\tkeepalive\x18\x01 \x01(\x0b\x32\x10.bragi.KeepAliveB\x02\x18\x01H\x00\x12$\n\x05match\x18\x02 \x01(\x0b\x32\x13.bragi.MatchMessageH\x00\x42\t\n\x07message\":\n\tKeepAlive\x12-\n\ttimestamp\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\"\xd0\x05\n\x0cMatchMessage\x12\x31\n\x0c\x61nnouncement\x18\x01 \x01(\x0b\x32\x19.bragi.AnnouncementUpdateH\x00\x12%\n\x03\x63s2\x18\x02 \x01(\x0b\x32\x16.bragi.CS2MatchMessageH\x00\x12+\n\tcs2_duels\x18\x03 \x01(\x0b\x32\x16.bragi.CS2MatchMessageH\x00\x12)\n\x05\x64ota2\x18\x04 \x01(\x0b\x32\x18.bragi.Dota2MatchMessageH\x00\x12\x34\n\x0brush_soccer\x18\x05 \x01(\x0b\x32\x1d.bragi.RushSoccerMatchMessageH\x00\x12%\n\x03lol\x18\x06 \x01(\x0b\x32\x16.bragi.LolMatchMessageH\x00\x12<\n\x0frush_basketball\x18\x07 \x01(\x0b\x32!.bragi.RushBasketballMatchMessageH\x00\x12/\n\x08valorant\x18\x08 \x01(\x0b\x32\x1b.bragi.ValorantMatchMessageH\x00\x12\x36\n\x0crush_cricket\x18\t \x01(\x0b\x32\x1e.bragi.RushCricketMatchMessageH\x00\x12:\n\x0evirtual_soccer\x18\x0b \x01(\x0b\x32 .bragi.VirtualSoccerMatchMessageH\x00\x12\x34\n\x0brush_madden\x18\x0c \x01(\x0b\x32\x1d.bragi.RushMaddenMatchMessageH\x00\x12\x34\n\x0brush_hockey\x18\r \x01(\x0b\x32\x1d.bragi.RushHockeyMatchMessageH\x00\x12\x36\n\x0ctable_tennis\x18\x0e \x01(\x0b\x32\x1e.bragi.TableTennisMatchMessageH\x00\x12\x1f\n\x17\x61\x63tive_data_source_type\x18\n \x01(\rB\t\n\x07message\"\xab\x05\n\rMatchSnapshot\x12&\n\x03\x63s2\x18\x01 \x01(\x0b\x32\x17.bragi.CS2MatchSnapshotH\x00\x12,\n\tcs2_duels\x18\x02 \x01(\x0b\x32\x17.bragi.CS2MatchSnapshotH\x00\x12*\n\x05\x64ota2\x18\x03 \x01(\x0b\x32\x19.bragi.Dota2MatchSnapshotH\x00\x12\x35\n\x0brush_soccer\x18\x04 \x01(\x0b\x32\x1e.bragi.RushSoccerMatchSnapshotH\x00\x12&\n\x03lol\x18\x05 \x01(\x0b\x32\x17.bragi.LolMatchSnapshotH\x00\x12=\n\x0frush_basketball\x18\x06 \x01(\x0b\x32\".bragi.RushBasketballMatchSnapshotH\x00\x12\x30\n\x08valorant\x18\x07 \x01(\x0b\x32\x1c.bragi.ValorantMatchSnapshotH\x00\x12\x37\n\x0crush_cricket\x18\x08 \x01(\x0b\x32\x1f.bragi.RushCricketMatchSnapshotH\x00\x12;\n\x0evirtual_soccer\x18\n \x01(\x0b\x32!.bragi.VirtualSoccerMatchSnapshotH\x00\x12\x35\n\x0brush_madden\x18\x0b \x01(\x0b\x32\x1e.bragi.RushMaddenMatchSnapshotH\x00\x12\x35\n\x0brush_hockey\x18\x0c \x01(\x0b\x32\x1e.bragi.RushHockeyMatchSnapshotH\x00\x12\x37\n\x0ctable_tennis\x18\r \x01(\x0b\x32\x1f.bragi.TableTennisMatchSnapshotH\x00\x12\x1f\n\x17\x61\x63tive_data_source_type\x18\t \x01(\rB\n\n\x08snapshot\"\xe0\x04\n\nMatchState\x12#\n\x03\x63s2\x18\x01 \x01(\x0b\x32\x14.bragi.CS2MatchStateH\x00\x12)\n\tcs2_duels\x18\x02 \x01(\x0b\x32\x14.bragi.CS2MatchStateH\x00\x12\'\n\x05\x64ota2\x18\x03 \x01(\x0b\x32\x16.bragi.Dota2MatchStateH\x00\x12\x32\n\x0brush_soccer\x18\x04 \x01(\x0b\x32\x1b.bragi.RushSoccerMatchStateH\x00\x12#\n\x03lol\x18\x05 \x01(\x0b\x32\x14.bragi.LolMatchStateH\x00\x12:\n\x0frush_basketball\x18\x06 \x01(\x0b\x32\x1f.bragi.RushBasketballMatchStateH\x00\x12-\n\x08valorant\x18\x07 \x01(\x0b\x32\x19.bragi.ValorantMatchStateH\x00\x12\x34\n\x0crush_cricket\x18\x08 \x01(\x0b\x32\x1c.bragi.RushCricketMatchStateH\x00\x12\x38\n\x0evirtual_soccer\x18\t \x01(\x0b\x32\x1e.bragi.VirtualSoccerMatchStateH\x00\x12\x32\n\x0brush_madden\x18\n \x01(\x0b\x32\x1b.bragi.RushMaddenMatchStateH\x00\x12\x32\n\x0brush_hockey\x18\x0b \x01(\x0b\x32\x1b.bragi.RushHockeyMatchStateH\x00\x12\x34\n\x0ctable_tennis\x18\x0c \x01(\x0b\x32\x1c.bragi.TableTennisMatchStateH\x00\x42\x07\n\x05state2\xd3\x06\n\x05\x42ragi\x12^\n\x13MatchTimelineSports\x12!.bragi.MatchTimelineSportsRequest\x1a\".bragi.MatchTimelineSportsResponse\"\x00\x12m\n\x18MatchTimelineTournaments\x12&.bragi.MatchTimelineTournamentsRequest\x1a\'.bragi.MatchTimelineTournamentsResponse\"\x00\x12L\n\rMatchTimeline\x12\x1b.bragi.MatchTimelineRequest\x1a\x1c.bragi.MatchTimelineResponse\"\x00\x12\x46\n\x0bTeamProfile\x12\x19.bragi.TeamProfileRequest\x1a\x1a.bragi.TeamProfileResponse\"\x00\x12l\n\x17MatchTimelineSportsFeed\x12%.bragi.MatchTimelineSportsFeedRequest\x1a&.bragi.MatchTimelineSportsFeedResponse\"\x00\x30\x01\x12{\n\x1cMatchTimelineTournamentsFeed\x12*.bragi.MatchTimelineTournamentsFeedRequest\x1a+.bragi.MatchTimelineTournamentsFeedResponse\"\x00\x30\x01\x12Y\n\x11MatchTimelineFeed\x12\x1f.bragi.MatchTimelineFeedRequest\x1a\x1f.bragi.MatchTimelineFeedMessage\"\x00\x30\x01\x12J\n\x0cLiveDataFeed\x12\x1a.bragi.LiveDataFeedRequest\x1a\x1a.bragi.LiveDataFeedMessage\"\x00\x30\x01\x12S\n\x0fMatchEventsFeed\x12\x1d.bragi.MatchEventsFeedRequest\x1a\x1d.bragi.MatchEventsFeedMessage\"\x00\x30\x01\x42!\n\x0f\x63om.oddin.bragiZ\x0eoddin.gg/bragib\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -48,60 +49,60 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_MATCHTIMELINEFEEDMESSAGE'].fields_by_name['keepalive']._serialized_options = b'\030\001'
   _globals['_LIVEDATAFEEDMESSAGE'].fields_by_name['keepalive']._loaded_options = None
   _globals['_LIVEDATAFEEDMESSAGE'].fields_by_name['keepalive']._serialized_options = b'\030\001'
-  _globals['_TEAMPROFILEREQUEST']._serialized_start=322
-  _globals['_TEAMPROFILEREQUEST']._serialized_end=360
-  _globals['_TEAMPROFILERESPONSE']._serialized_start=362
-  _globals['_TEAMPROFILERESPONSE']._serialized_end=417
-  _globals['_MATCHEVENTSFEEDREQUEST']._serialized_start=419
-  _globals['_MATCHEVENTSFEEDREQUEST']._serialized_end=493
-  _globals['_MATCHEVENTSFEEDMESSAGE']._serialized_start=495
-  _globals['_MATCHEVENTSFEEDMESSAGE']._serialized_end=610
-  _globals['_MATCHTIMELINESPORTSREQUEST']._serialized_start=612
-  _globals['_MATCHTIMELINESPORTSREQUEST']._serialized_end=659
-  _globals['_MATCHTIMELINESPORTSRESPONSE']._serialized_start=662
-  _globals['_MATCHTIMELINESPORTSRESPONSE']._serialized_end=874
-  _globals['_MATCHTIMELINESPORTSRESPONSE_SPORTMATCHCOUNT']._serialized_start=761
-  _globals['_MATCHTIMELINESPORTSRESPONSE_SPORTMATCHCOUNT']._serialized_end=874
-  _globals['_SUBSPORTMATCHCOUNT']._serialized_start=876
-  _globals['_SUBSPORTMATCHCOUNT']._serialized_end=952
-  _globals['_MATCHTIMELINETOURNAMENTSREQUEST']._serialized_start=954
-  _globals['_MATCHTIMELINETOURNAMENTSREQUEST']._serialized_end=1035
-  _globals['_MATCHTIMELINETOURNAMENTSRESPONSE']._serialized_start=1038
-  _globals['_MATCHTIMELINETOURNAMENTSRESPONSE']._serialized_end=1239
-  _globals['_MATCHTIMELINETOURNAMENTSRESPONSE_TOURNAMENTMATCHCOUNT']._serialized_start=1157
-  _globals['_MATCHTIMELINETOURNAMENTSRESPONSE_TOURNAMENTMATCHCOUNT']._serialized_end=1239
-  _globals['_MATCHTIMELINEREQUEST']._serialized_start=1242
-  _globals['_MATCHTIMELINEREQUEST']._serialized_end=1497
-  _globals['_MATCHTIMELINERESPONSE']._serialized_start=1499
-  _globals['_MATCHTIMELINERESPONSE']._serialized_end=1553
-  _globals['_MATCHTIMELINESPORTSFEEDREQUEST']._serialized_start=1555
-  _globals['_MATCHTIMELINESPORTSFEEDREQUEST']._serialized_end=1606
-  _globals['_MATCHTIMELINESPORTSFEEDRESPONSE']._serialized_start=1609
-  _globals['_MATCHTIMELINESPORTSFEEDRESPONSE']._serialized_end=1829
-  _globals['_MATCHTIMELINESPORTSFEEDRESPONSE_SPORTMATCHCOUNT']._serialized_start=761
-  _globals['_MATCHTIMELINESPORTSFEEDRESPONSE_SPORTMATCHCOUNT']._serialized_end=874
-  _globals['_MATCHTIMELINETOURNAMENTSFEEDREQUEST']._serialized_start=1831
-  _globals['_MATCHTIMELINETOURNAMENTSFEEDREQUEST']._serialized_end=1916
-  _globals['_MATCHTIMELINETOURNAMENTSFEEDRESPONSE']._serialized_start=1919
-  _globals['_MATCHTIMELINETOURNAMENTSFEEDRESPONSE']._serialized_end=2128
-  _globals['_MATCHTIMELINETOURNAMENTSFEEDRESPONSE_TOURNAMENTMATCHCOUNT']._serialized_start=1157
-  _globals['_MATCHTIMELINETOURNAMENTSFEEDRESPONSE_TOURNAMENTMATCHCOUNT']._serialized_end=1239
-  _globals['_MATCHTIMELINEFEEDREQUEST']._serialized_start=2131
-  _globals['_MATCHTIMELINEFEEDREQUEST']._serialized_end=2390
-  _globals['_MATCHTIMELINEFEEDMESSAGE']._serialized_start=2393
-  _globals['_MATCHTIMELINEFEEDMESSAGE']._serialized_end=2553
-  _globals['_LIVEDATAFEEDREQUEST']._serialized_start=2555
-  _globals['_LIVEDATAFEEDREQUEST']._serialized_end=2634
-  _globals['_LIVEDATAFEEDMESSAGE']._serialized_start=2636
-  _globals['_LIVEDATAFEEDMESSAGE']._serialized_end=2749
-  _globals['_KEEPALIVE']._serialized_start=2751
-  _globals['_KEEPALIVE']._serialized_end=2809
-  _globals['_MATCHMESSAGE']._serialized_start=2812
-  _globals['_MATCHMESSAGE']._serialized_end=3476
-  _globals['_MATCHSNAPSHOT']._serialized_start=3479
-  _globals['_MATCHSNAPSHOT']._serialized_end=4105
-  _globals['_MATCHSTATE']._serialized_start=4108
-  _globals['_MATCHSTATE']._serialized_end=4662
-  _globals['_BRAGI']._serialized_start=4665
-  _globals['_BRAGI']._serialized_end=5516
+  _globals['_TEAMPROFILEREQUEST']._serialized_start=348
+  _globals['_TEAMPROFILEREQUEST']._serialized_end=386
+  _globals['_TEAMPROFILERESPONSE']._serialized_start=388
+  _globals['_TEAMPROFILERESPONSE']._serialized_end=443
+  _globals['_MATCHEVENTSFEEDREQUEST']._serialized_start=445
+  _globals['_MATCHEVENTSFEEDREQUEST']._serialized_end=519
+  _globals['_MATCHEVENTSFEEDMESSAGE']._serialized_start=521
+  _globals['_MATCHEVENTSFEEDMESSAGE']._serialized_end=636
+  _globals['_MATCHTIMELINESPORTSREQUEST']._serialized_start=638
+  _globals['_MATCHTIMELINESPORTSREQUEST']._serialized_end=685
+  _globals['_MATCHTIMELINESPORTSRESPONSE']._serialized_start=688
+  _globals['_MATCHTIMELINESPORTSRESPONSE']._serialized_end=900
+  _globals['_MATCHTIMELINESPORTSRESPONSE_SPORTMATCHCOUNT']._serialized_start=787
+  _globals['_MATCHTIMELINESPORTSRESPONSE_SPORTMATCHCOUNT']._serialized_end=900
+  _globals['_SUBSPORTMATCHCOUNT']._serialized_start=902
+  _globals['_SUBSPORTMATCHCOUNT']._serialized_end=978
+  _globals['_MATCHTIMELINETOURNAMENTSREQUEST']._serialized_start=980
+  _globals['_MATCHTIMELINETOURNAMENTSREQUEST']._serialized_end=1061
+  _globals['_MATCHTIMELINETOURNAMENTSRESPONSE']._serialized_start=1064
+  _globals['_MATCHTIMELINETOURNAMENTSRESPONSE']._serialized_end=1265
+  _globals['_MATCHTIMELINETOURNAMENTSRESPONSE_TOURNAMENTMATCHCOUNT']._serialized_start=1183
+  _globals['_MATCHTIMELINETOURNAMENTSRESPONSE_TOURNAMENTMATCHCOUNT']._serialized_end=1265
+  _globals['_MATCHTIMELINEREQUEST']._serialized_start=1268
+  _globals['_MATCHTIMELINEREQUEST']._serialized_end=1523
+  _globals['_MATCHTIMELINERESPONSE']._serialized_start=1525
+  _globals['_MATCHTIMELINERESPONSE']._serialized_end=1579
+  _globals['_MATCHTIMELINESPORTSFEEDREQUEST']._serialized_start=1581
+  _globals['_MATCHTIMELINESPORTSFEEDREQUEST']._serialized_end=1632
+  _globals['_MATCHTIMELINESPORTSFEEDRESPONSE']._serialized_start=1635
+  _globals['_MATCHTIMELINESPORTSFEEDRESPONSE']._serialized_end=1855
+  _globals['_MATCHTIMELINESPORTSFEEDRESPONSE_SPORTMATCHCOUNT']._serialized_start=787
+  _globals['_MATCHTIMELINESPORTSFEEDRESPONSE_SPORTMATCHCOUNT']._serialized_end=900
+  _globals['_MATCHTIMELINETOURNAMENTSFEEDREQUEST']._serialized_start=1857
+  _globals['_MATCHTIMELINETOURNAMENTSFEEDREQUEST']._serialized_end=1942
+  _globals['_MATCHTIMELINETOURNAMENTSFEEDRESPONSE']._serialized_start=1945
+  _globals['_MATCHTIMELINETOURNAMENTSFEEDRESPONSE']._serialized_end=2154
+  _globals['_MATCHTIMELINETOURNAMENTSFEEDRESPONSE_TOURNAMENTMATCHCOUNT']._serialized_start=1183
+  _globals['_MATCHTIMELINETOURNAMENTSFEEDRESPONSE_TOURNAMENTMATCHCOUNT']._serialized_end=1265
+  _globals['_MATCHTIMELINEFEEDREQUEST']._serialized_start=2157
+  _globals['_MATCHTIMELINEFEEDREQUEST']._serialized_end=2416
+  _globals['_MATCHTIMELINEFEEDMESSAGE']._serialized_start=2419
+  _globals['_MATCHTIMELINEFEEDMESSAGE']._serialized_end=2579
+  _globals['_LIVEDATAFEEDREQUEST']._serialized_start=2581
+  _globals['_LIVEDATAFEEDREQUEST']._serialized_end=2660
+  _globals['_LIVEDATAFEEDMESSAGE']._serialized_start=2662
+  _globals['_LIVEDATAFEEDMESSAGE']._serialized_end=2775
+  _globals['_KEEPALIVE']._serialized_start=2777
+  _globals['_KEEPALIVE']._serialized_end=2835
+  _globals['_MATCHMESSAGE']._serialized_start=2838
+  _globals['_MATCHMESSAGE']._serialized_end=3558
+  _globals['_MATCHSNAPSHOT']._serialized_start=3561
+  _globals['_MATCHSNAPSHOT']._serialized_end=4244
+  _globals['_MATCHSTATE']._serialized_start=4247
+  _globals['_MATCHSTATE']._serialized_end=4855
+  _globals['_BRAGI']._serialized_start=4858
+  _globals['_BRAGI']._serialized_end=5709
 # @@protoc_insertion_point(module_scope)

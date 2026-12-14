@@ -17,6 +17,7 @@ import "bragi/rush_cricket.proto";
 import "bragi/virtual_soccer.proto";
 import "bragi/rush_madden.proto";
 import "bragi/rush_hockey.proto";
+import "bragi/table_tennis.proto";
 
 
 service Bragi {
@@ -252,6 +253,8 @@ message MatchMessage {
 
     // Message which wraps RushHockeyMatchSnapshot or RushHockeyMatchUpdate message with given match_urn and sequence for RushHockey sport.
     RushHockeyMatchMessage rush_hockey = 13;
+
+    TableTennisMatchMessage table_tennis = 14;
   }
 
   uint32 active_data_source_type = 10;
@@ -272,6 +275,7 @@ message MatchSnapshot {
     VirtualSoccerMatchSnapshot virtual_soccer = 10;
     RushMaddenMatchSnapshot rush_madden = 11;
     RushHockeyMatchSnapshot rush_hockey = 12;
+    TableTennisMatchSnapshot table_tennis = 13;
   }
 
   uint32 active_data_source_type = 9;
@@ -292,5 +296,6 @@ message MatchState {
     VirtualSoccerMatchState virtual_soccer = 9;
     RushMaddenMatchState rush_madden = 10;
     RushHockeyMatchState rush_hockey = 11;
+    TableTennisMatchState table_tennis = 12;
   }
 }

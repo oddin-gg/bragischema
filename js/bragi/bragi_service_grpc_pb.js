@@ -15,6 +15,7 @@ var bragi_rush_cricket_pb = require('../bragi/rush_cricket_pb.js');
 var bragi_virtual_soccer_pb = require('../bragi/virtual_soccer_pb.js');
 var bragi_rush_madden_pb = require('../bragi/rush_madden_pb.js');
 var bragi_rush_hockey_pb = require('../bragi/rush_hockey_pb.js');
+var bragi_table_tennis_pb = require('../bragi/table_tennis_pb.js');
 
 function serialize_bragi_LiveDataFeedMessage(arg) {
   if (!(arg instanceof bragi_bragi_service_pb.LiveDataFeedMessage)) {
