@@ -45,6 +45,8 @@ var bragi_rush_madden_pb = require('../bragi/rush_madden_pb.js');
 goog.object.extend(proto, bragi_rush_madden_pb);
 var bragi_rush_hockey_pb = require('../bragi/rush_hockey_pb.js');
 goog.object.extend(proto, bragi_rush_hockey_pb);
+var bragi_table_tennis_pb = require('../bragi/table_tennis_pb.js');
+goog.object.extend(proto, bragi_table_tennis_pb);
 goog.exportSymbol('proto.bragi.KeepAlive', null, global);
 goog.exportSymbol('proto.bragi.LiveDataFeedMessage', null, global);
 goog.exportSymbol('proto.bragi.LiveDataFeedMessage.MessageCase', null, global);
@@ -5262,7 +5264,7 @@ proto.bragi.KeepAlive.prototype.hasTimestamp = function() {
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.bragi.MatchMessage.oneofGroups_ = [[1,2,3,4,5,6,7,8,9,11,12,13]];
+proto.bragi.MatchMessage.oneofGroups_ = [[1,2,3,4,5,6,7,8,9,11,12,13,14]];
 
 /**
  * @enum {number}
@@ -5280,7 +5282,8 @@ proto.bragi.MatchMessage.MessageCase = {
   RUSH_CRICKET: 9,
   VIRTUAL_SOCCER: 11,
   RUSH_MADDEN: 12,
-  RUSH_HOCKEY: 13
+  RUSH_HOCKEY: 13,
+  TABLE_TENNIS: 14
 };
 
 /**
@@ -5333,6 +5336,7 @@ rushCricket: (f = msg.getRushCricket()) && bragi_rush_cricket_pb.RushCricketMatc
 virtualSoccer: (f = msg.getVirtualSoccer()) && bragi_virtual_soccer_pb.VirtualSoccerMatchMessage.toObject(includeInstance, f),
 rushMadden: (f = msg.getRushMadden()) && bragi_rush_madden_pb.RushMaddenMatchMessage.toObject(includeInstance, f),
 rushHockey: (f = msg.getRushHockey()) && bragi_rush_hockey_pb.RushHockeyMatchMessage.toObject(includeInstance, f),
+tableTennis: (f = msg.getTableTennis()) && bragi_table_tennis_pb.TableTennisMatchMessage.toObject(includeInstance, f),
 activeDataSourceType: jspb.Message.getFieldWithDefault(msg, 10, 0)
   };
 
@@ -5429,6 +5433,11 @@ proto.bragi.MatchMessage.deserializeBinaryFromReader = function(msg, reader) {
       var value = new bragi_rush_hockey_pb.RushHockeyMatchMessage;
       reader.readMessage(value,bragi_rush_hockey_pb.RushHockeyMatchMessage.deserializeBinaryFromReader);
       msg.setRushHockey(value);
+      break;
+    case 14:
+      var value = new bragi_table_tennis_pb.TableTennisMatchMessage;
+      reader.readMessage(value,bragi_table_tennis_pb.TableTennisMatchMessage.deserializeBinaryFromReader);
+      msg.setTableTennis(value);
       break;
     case 10:
       var value = /** @type {number} */ (reader.readUint32());
@@ -5557,6 +5566,14 @@ proto.bragi.MatchMessage.serializeBinaryToWriter = function(message, writer) {
       13,
       f,
       bragi_rush_hockey_pb.RushHockeyMatchMessage.serializeBinaryToWriter
+    );
+  }
+  f = message.getTableTennis();
+  if (f != null) {
+    writer.writeMessage(
+      14,
+      f,
+      bragi_table_tennis_pb.TableTennisMatchMessage.serializeBinaryToWriter
     );
   }
   f = message.getActiveDataSourceType();
@@ -6014,6 +6031,43 @@ proto.bragi.MatchMessage.prototype.hasRushHockey = function() {
 
 
 /**
+ * optional TableTennisMatchMessage table_tennis = 14;
+ * @return {?proto.bragi.TableTennisMatchMessage}
+ */
+proto.bragi.MatchMessage.prototype.getTableTennis = function() {
+  return /** @type{?proto.bragi.TableTennisMatchMessage} */ (
+    jspb.Message.getWrapperField(this, bragi_table_tennis_pb.TableTennisMatchMessage, 14));
+};
+
+
+/**
+ * @param {?proto.bragi.TableTennisMatchMessage|undefined} value
+ * @return {!proto.bragi.MatchMessage} returns this
+*/
+proto.bragi.MatchMessage.prototype.setTableTennis = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 14, proto.bragi.MatchMessage.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.bragi.MatchMessage} returns this
+ */
+proto.bragi.MatchMessage.prototype.clearTableTennis = function() {
+  return this.setTableTennis(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.MatchMessage.prototype.hasTableTennis = function() {
+  return jspb.Message.getField(this, 14) != null;
+};
+
+
+/**
  * optional uint32 active_data_source_type = 10;
  * @return {number}
  */
@@ -6040,7 +6094,7 @@ proto.bragi.MatchMessage.prototype.setActiveDataSourceType = function(value) {
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.bragi.MatchSnapshot.oneofGroups_ = [[1,2,3,4,5,6,7,8,10,11,12]];
+proto.bragi.MatchSnapshot.oneofGroups_ = [[1,2,3,4,5,6,7,8,10,11,12,13]];
 
 /**
  * @enum {number}
@@ -6057,7 +6111,8 @@ proto.bragi.MatchSnapshot.SnapshotCase = {
   RUSH_CRICKET: 8,
   VIRTUAL_SOCCER: 10,
   RUSH_MADDEN: 11,
-  RUSH_HOCKEY: 12
+  RUSH_HOCKEY: 12,
+  TABLE_TENNIS: 13
 };
 
 /**
@@ -6109,6 +6164,7 @@ rushCricket: (f = msg.getRushCricket()) && bragi_rush_cricket_pb.RushCricketMatc
 virtualSoccer: (f = msg.getVirtualSoccer()) && bragi_virtual_soccer_pb.VirtualSoccerMatchSnapshot.toObject(includeInstance, f),
 rushMadden: (f = msg.getRushMadden()) && bragi_rush_madden_pb.RushMaddenMatchSnapshot.toObject(includeInstance, f),
 rushHockey: (f = msg.getRushHockey()) && bragi_rush_hockey_pb.RushHockeyMatchSnapshot.toObject(includeInstance, f),
+tableTennis: (f = msg.getTableTennis()) && bragi_table_tennis_pb.TableTennisMatchSnapshot.toObject(includeInstance, f),
 activeDataSourceType: jspb.Message.getFieldWithDefault(msg, 9, 0)
   };
 
@@ -6200,6 +6256,11 @@ proto.bragi.MatchSnapshot.deserializeBinaryFromReader = function(msg, reader) {
       var value = new bragi_rush_hockey_pb.RushHockeyMatchSnapshot;
       reader.readMessage(value,bragi_rush_hockey_pb.RushHockeyMatchSnapshot.deserializeBinaryFromReader);
       msg.setRushHockey(value);
+      break;
+    case 13:
+      var value = new bragi_table_tennis_pb.TableTennisMatchSnapshot;
+      reader.readMessage(value,bragi_table_tennis_pb.TableTennisMatchSnapshot.deserializeBinaryFromReader);
+      msg.setTableTennis(value);
       break;
     case 9:
       var value = /** @type {number} */ (reader.readUint32());
@@ -6320,6 +6381,14 @@ proto.bragi.MatchSnapshot.serializeBinaryToWriter = function(message, writer) {
       12,
       f,
       bragi_rush_hockey_pb.RushHockeyMatchSnapshot.serializeBinaryToWriter
+    );
+  }
+  f = message.getTableTennis();
+  if (f != null) {
+    writer.writeMessage(
+      13,
+      f,
+      bragi_table_tennis_pb.TableTennisMatchSnapshot.serializeBinaryToWriter
     );
   }
   f = message.getActiveDataSourceType();
@@ -6740,6 +6809,43 @@ proto.bragi.MatchSnapshot.prototype.hasRushHockey = function() {
 
 
 /**
+ * optional TableTennisMatchSnapshot table_tennis = 13;
+ * @return {?proto.bragi.TableTennisMatchSnapshot}
+ */
+proto.bragi.MatchSnapshot.prototype.getTableTennis = function() {
+  return /** @type{?proto.bragi.TableTennisMatchSnapshot} */ (
+    jspb.Message.getWrapperField(this, bragi_table_tennis_pb.TableTennisMatchSnapshot, 13));
+};
+
+
+/**
+ * @param {?proto.bragi.TableTennisMatchSnapshot|undefined} value
+ * @return {!proto.bragi.MatchSnapshot} returns this
+*/
+proto.bragi.MatchSnapshot.prototype.setTableTennis = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 13, proto.bragi.MatchSnapshot.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.bragi.MatchSnapshot} returns this
+ */
+proto.bragi.MatchSnapshot.prototype.clearTableTennis = function() {
+  return this.setTableTennis(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.MatchSnapshot.prototype.hasTableTennis = function() {
+  return jspb.Message.getField(this, 13) != null;
+};
+
+
+/**
  * optional uint32 active_data_source_type = 9;
  * @return {number}
  */
@@ -6766,7 +6872,7 @@ proto.bragi.MatchSnapshot.prototype.setActiveDataSourceType = function(value) {
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.bragi.MatchState.oneofGroups_ = [[1,2,3,4,5,6,7,8,9,10,11]];
+proto.bragi.MatchState.oneofGroups_ = [[1,2,3,4,5,6,7,8,9,10,11,12]];
 
 /**
  * @enum {number}
@@ -6783,7 +6889,8 @@ proto.bragi.MatchState.StateCase = {
   RUSH_CRICKET: 8,
   VIRTUAL_SOCCER: 9,
   RUSH_MADDEN: 10,
-  RUSH_HOCKEY: 11
+  RUSH_HOCKEY: 11,
+  TABLE_TENNIS: 12
 };
 
 /**
@@ -6834,7 +6941,8 @@ valorant: (f = msg.getValorant()) && bragi_valorant_pb.ValorantMatchState.toObje
 rushCricket: (f = msg.getRushCricket()) && bragi_rush_cricket_pb.RushCricketMatchState.toObject(includeInstance, f),
 virtualSoccer: (f = msg.getVirtualSoccer()) && bragi_virtual_soccer_pb.VirtualSoccerMatchState.toObject(includeInstance, f),
 rushMadden: (f = msg.getRushMadden()) && bragi_rush_madden_pb.RushMaddenMatchState.toObject(includeInstance, f),
-rushHockey: (f = msg.getRushHockey()) && bragi_rush_hockey_pb.RushHockeyMatchState.toObject(includeInstance, f)
+rushHockey: (f = msg.getRushHockey()) && bragi_rush_hockey_pb.RushHockeyMatchState.toObject(includeInstance, f),
+tableTennis: (f = msg.getTableTennis()) && bragi_table_tennis_pb.TableTennisMatchState.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -6925,6 +7033,11 @@ proto.bragi.MatchState.deserializeBinaryFromReader = function(msg, reader) {
       var value = new bragi_rush_hockey_pb.RushHockeyMatchState;
       reader.readMessage(value,bragi_rush_hockey_pb.RushHockeyMatchState.deserializeBinaryFromReader);
       msg.setRushHockey(value);
+      break;
+    case 12:
+      var value = new bragi_table_tennis_pb.TableTennisMatchState;
+      reader.readMessage(value,bragi_table_tennis_pb.TableTennisMatchState.deserializeBinaryFromReader);
+      msg.setTableTennis(value);
       break;
     default:
       reader.skipField();
@@ -7041,6 +7154,14 @@ proto.bragi.MatchState.serializeBinaryToWriter = function(message, writer) {
       11,
       f,
       bragi_rush_hockey_pb.RushHockeyMatchState.serializeBinaryToWriter
+    );
+  }
+  f = message.getTableTennis();
+  if (f != null) {
+    writer.writeMessage(
+      12,
+      f,
+      bragi_table_tennis_pb.TableTennisMatchState.serializeBinaryToWriter
     );
   }
 };
@@ -7450,6 +7571,43 @@ proto.bragi.MatchState.prototype.clearRushHockey = function() {
  */
 proto.bragi.MatchState.prototype.hasRushHockey = function() {
   return jspb.Message.getField(this, 11) != null;
+};
+
+
+/**
+ * optional TableTennisMatchState table_tennis = 12;
+ * @return {?proto.bragi.TableTennisMatchState}
+ */
+proto.bragi.MatchState.prototype.getTableTennis = function() {
+  return /** @type{?proto.bragi.TableTennisMatchState} */ (
+    jspb.Message.getWrapperField(this, bragi_table_tennis_pb.TableTennisMatchState, 12));
+};
+
+
+/**
+ * @param {?proto.bragi.TableTennisMatchState|undefined} value
+ * @return {!proto.bragi.MatchState} returns this
+*/
+proto.bragi.MatchState.prototype.setTableTennis = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 12, proto.bragi.MatchState.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.bragi.MatchState} returns this
+ */
+proto.bragi.MatchState.prototype.clearTableTennis = function() {
+  return this.setTableTennis(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.bragi.MatchState.prototype.hasTableTennis = function() {
+  return jspb.Message.getField(this, 12) != null;
 };
 
 

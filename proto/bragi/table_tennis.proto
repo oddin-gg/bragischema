@@ -1,0 +1,140 @@
+syntax = "proto3";
+
+package bragi;
+
+option go_package = "oddin.gg/bragi";
+option java_package = "com.oddin.bragi";
+
+import "google/protobuf/timestamp.proto";
+import "bragi/common.proto";
+
+message TableTennisMatchMessage {
+  message Payload {
+    oneof payload {
+      TableTennisMatchSnapshot snapshot = 1;
+      TableTennisMatchUpdate update = 2;
+    }
+  }
+
+  string match_urn = 1;
+  uint64 sequence = 2;
+  google.protobuf.Timestamp timestamp = 3;
+  DataStatus data_status = 4;
+  Payload payload = 5;
+}
+
+message TableTennisMatchSnapshot {
+  string match_urn = 1;
+  uint64 sequence = 2;
+  google.protobuf.Timestamp timestamp = 3;
+  DataStatus data_status = 4;
+  repeated Announcement announcements = 5;
+  TableTennisMatchState match_state = 6;
+  Tournament tournament = 7;
+}
+
+message TableTennisMatchUpdate {
+  message Payload {
+    oneof payload {
+      TableTennisMatchState match_state = 1;
+      TableTennisMatchStatePartialUpdates partial_updates = 2;
+    }
+  }
+
+  Payload payload = 1;
+}
+
+message TableTennisMatchStatePartialUpdates {
+  repeated TableTennisMatchStatePartialUpdate updates = 1;
+}
+
+message TableTennisMatchStatePartialUpdate {
+  oneof update {
+    TableTennisMatchScoreState score = 1;
+    TableTennisCompletedGamesState completed_games = 2;
+    TableTennisCurrentGameState current_game_state = 3;
+    TableTennisCurrentGameStatePartialUpdate current_game_state_partial_update = 4;
+    TableTennisTimelineState timeline = 5;
+  }
+}
+
+message TableTennisMatchState {
+  string match_urn = 1;
+  BestOfType match_type = 2;
+  Team home_team = 3;
+  Team away_team = 4;
+  TableTennisMatchScoreState score = 5;
+  TableTennisCompletedGamesState completed_games = 6;
+  MatchStatusType match_status = 7;
+  TableTennisTimelineState timeline = 8;
+  TableTennisCurrentGameState current_game = 9;
+}
+
+message TableTennisMatchScoreState {
+  uint32 home_score = 1;
+  uint32 away_score = 2;
+}
+
+message TableTennisCompletedGamesState {
+  repeated TableTennisCompletedGame games = 1;
+}
+
+message TableTennisCompletedGame {
+  uint32 game_number = 1;
+  uint32 home_points = 2;
+  uint32 away_points = 3;
+  TableTennisSide winner = 4;
+}
+
+message TableTennisCurrentGameStatePartialUpdate {
+  oneof update {
+    uint32 game_number = 1;
+    uint32 points_played = 2;
+    TableTennisSide serve_side = 3;
+    TableTennisSide first_serve_side = 4;
+    TableTennisTeamCurrentGameState team_current_game_state = 5;
+  }
+}
+
+message TableTennisCurrentGameState {
+  uint32 game_number = 1;
+  uint32 points_played = 2;
+  TableTennisSide serve_side = 3;
+  TableTennisSide first_serve_side = 4;
+  map<string, TableTennisTeamCurrentGameState> teams = 5;
+}
+
+message TableTennisTeamCurrentGameState {
+  string team_urn = 1;
+  optional TableTennisGamePoints current_game = 2;
+}
+
+message TableTennisGamePoints {
+  uint32 game_number = 1;
+  uint32 points = 2;
+}
+
+message TableTennisTimelineState {
+  repeated TableTennisTimelineEvent events = 1;
+}
+
+message TableTennisTimelineEvent {
+  string team_urn = 1;
+  TableTennisEventType event_type = 2;
+  uint32 game_number = 3;
+  uint32 point_number = 4;
+  google.protobuf.Timestamp timestamp = 5;
+}
+
+enum TableTennisSide {
+  TABLE_TENNIS_SIDE_UNSPECIFIED = 0;
+  TABLE_TENNIS_SIDE_HOME = 1;
+  TABLE_TENNIS_SIDE_AWAY = 2;
+}
+
+enum TableTennisEventType {
+  TABLE_TENNIS_EVENT_TYPE_UNSPECIFIED = 0;
+  TABLE_TENNIS_EVENT_TYPE_POINT = 1;
+  TABLE_TENNIS_EVENT_TYPE_GAME_CHANGE = 10;
+  TABLE_TENNIS_EVENT_TYPE_MATCH_END = 11;
+}
