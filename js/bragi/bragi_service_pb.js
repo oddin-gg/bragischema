@@ -1194,7 +1194,8 @@ proto.bragi.MatchEventsFeedMessage.prototype.toObject = function(opt_includeInst
 proto.bragi.MatchEventsFeedMessage.toObject = function(includeInstance, msg) {
   var f, obj = {
 cs2: (f = msg.getCs2()) && bragi_cs2_pb.CS2MatchEvents.toObject(includeInstance, f),
-dota2: (f = msg.getDota2()) && bragi_dota2_pb.Dota2MatchEvents.toObject(includeInstance, f)
+dota2: (f = msg.getDota2()) && bragi_dota2_pb.Dota2MatchEvents.toObject(includeInstance, f),
+sourceWatermark: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -1241,6 +1242,10 @@ proto.bragi.MatchEventsFeedMessage.deserializeBinaryFromReader = function(msg, r
       reader.readMessage(value,bragi_dota2_pb.Dota2MatchEvents.deserializeBinaryFromReader);
       msg.setDota2(value);
       break;
+    case 3:
+      var value = /** @type {number} */ (reader.readUint64());
+      msg.setSourceWatermark(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -1284,6 +1289,13 @@ proto.bragi.MatchEventsFeedMessage.serializeBinaryToWriter = function(message, w
       2,
       f,
       bragi_dota2_pb.Dota2MatchEvents.serializeBinaryToWriter
+    );
+  }
+  f = message.getSourceWatermark();
+  if (f !== 0) {
+    writer.writeUint64(
+      3,
+      f
     );
   }
 };
@@ -1360,6 +1372,24 @@ proto.bragi.MatchEventsFeedMessage.prototype.clearDota2 = function() {
  */
 proto.bragi.MatchEventsFeedMessage.prototype.hasDota2 = function() {
   return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional uint64 source_watermark = 3;
+ * @return {number}
+ */
+proto.bragi.MatchEventsFeedMessage.prototype.getSourceWatermark = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.bragi.MatchEventsFeedMessage} returns this
+ */
+proto.bragi.MatchEventsFeedMessage.prototype.setSourceWatermark = function(value) {
+  return jspb.Message.setProto3IntField(this, 3, value);
 };
 
 
@@ -5337,7 +5367,8 @@ virtualSoccer: (f = msg.getVirtualSoccer()) && bragi_virtual_soccer_pb.VirtualSo
 rushMadden: (f = msg.getRushMadden()) && bragi_rush_madden_pb.RushMaddenMatchMessage.toObject(includeInstance, f),
 rushHockey: (f = msg.getRushHockey()) && bragi_rush_hockey_pb.RushHockeyMatchMessage.toObject(includeInstance, f),
 tableTennis: (f = msg.getTableTennis()) && bragi_table_tennis_pb.TableTennisMatchMessage.toObject(includeInstance, f),
-activeDataSourceType: jspb.Message.getFieldWithDefault(msg, 10, 0)
+activeDataSourceType: jspb.Message.getFieldWithDefault(msg, 10, 0),
+sourceWatermark: jspb.Message.getFieldWithDefault(msg, 15, 0)
   };
 
   if (includeInstance) {
@@ -5442,6 +5473,10 @@ proto.bragi.MatchMessage.deserializeBinaryFromReader = function(msg, reader) {
     case 10:
       var value = /** @type {number} */ (reader.readUint32());
       msg.setActiveDataSourceType(value);
+      break;
+    case 15:
+      var value = /** @type {number} */ (reader.readUint64());
+      msg.setSourceWatermark(value);
       break;
     default:
       reader.skipField();
@@ -5580,6 +5615,13 @@ proto.bragi.MatchMessage.serializeBinaryToWriter = function(message, writer) {
   if (f !== 0) {
     writer.writeUint32(
       10,
+      f
+    );
+  }
+  f = message.getSourceWatermark();
+  if (f !== 0) {
+    writer.writeUint64(
+      15,
       f
     );
   }
@@ -6085,6 +6127,24 @@ proto.bragi.MatchMessage.prototype.setActiveDataSourceType = function(value) {
 };
 
 
+/**
+ * optional uint64 source_watermark = 15;
+ * @return {number}
+ */
+proto.bragi.MatchMessage.prototype.getSourceWatermark = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 15, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.bragi.MatchMessage} returns this
+ */
+proto.bragi.MatchMessage.prototype.setSourceWatermark = function(value) {
+  return jspb.Message.setProto3IntField(this, 15, value);
+};
+
+
 
 /**
  * Oneof group definitions for this message. Each group defines the field
@@ -6165,7 +6225,8 @@ virtualSoccer: (f = msg.getVirtualSoccer()) && bragi_virtual_soccer_pb.VirtualSo
 rushMadden: (f = msg.getRushMadden()) && bragi_rush_madden_pb.RushMaddenMatchSnapshot.toObject(includeInstance, f),
 rushHockey: (f = msg.getRushHockey()) && bragi_rush_hockey_pb.RushHockeyMatchSnapshot.toObject(includeInstance, f),
 tableTennis: (f = msg.getTableTennis()) && bragi_table_tennis_pb.TableTennisMatchSnapshot.toObject(includeInstance, f),
-activeDataSourceType: jspb.Message.getFieldWithDefault(msg, 9, 0)
+activeDataSourceType: jspb.Message.getFieldWithDefault(msg, 9, 0),
+sourceWatermark: jspb.Message.getFieldWithDefault(msg, 14, 0)
   };
 
   if (includeInstance) {
@@ -6265,6 +6326,10 @@ proto.bragi.MatchSnapshot.deserializeBinaryFromReader = function(msg, reader) {
     case 9:
       var value = /** @type {number} */ (reader.readUint32());
       msg.setActiveDataSourceType(value);
+      break;
+    case 14:
+      var value = /** @type {number} */ (reader.readUint64());
+      msg.setSourceWatermark(value);
       break;
     default:
       reader.skipField();
@@ -6395,6 +6460,13 @@ proto.bragi.MatchSnapshot.serializeBinaryToWriter = function(message, writer) {
   if (f !== 0) {
     writer.writeUint32(
       9,
+      f
+    );
+  }
+  f = message.getSourceWatermark();
+  if (f !== 0) {
+    writer.writeUint64(
+      14,
       f
     );
   }
@@ -6860,6 +6932,24 @@ proto.bragi.MatchSnapshot.prototype.getActiveDataSourceType = function() {
  */
 proto.bragi.MatchSnapshot.prototype.setActiveDataSourceType = function(value) {
   return jspb.Message.setProto3IntField(this, 9, value);
+};
+
+
+/**
+ * optional uint64 source_watermark = 14;
+ * @return {number}
+ */
+proto.bragi.MatchSnapshot.prototype.getSourceWatermark = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 14, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.bragi.MatchSnapshot} returns this
+ */
+proto.bragi.MatchSnapshot.prototype.setSourceWatermark = function(value) {
+  return jspb.Message.setProto3IntField(this, 14, value);
 };
 
 

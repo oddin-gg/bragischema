@@ -83,6 +83,7 @@ func (m *MatchEventsFeedMessage) CloneVT() *MatchEventsFeedMessage {
 		return (*MatchEventsFeedMessage)(nil)
 	}
 	r := new(MatchEventsFeedMessage)
+	r.SourceWatermark = m.SourceWatermark
 	if m.Payload != nil {
 		r.Payload = m.Payload.(interface {
 			CloneVT() isMatchEventsFeedMessage_Payload
@@ -607,6 +608,7 @@ func (m *MatchMessage) CloneVT() *MatchMessage {
 	}
 	r := new(MatchMessage)
 	r.ActiveDataSourceType = m.ActiveDataSourceType
+	r.SourceWatermark = m.SourceWatermark
 	if m.Message != nil {
 		r.Message = m.Message.(interface{ CloneVT() isMatchMessage_Message }).CloneVT()
 	}
@@ -744,6 +746,7 @@ func (m *MatchSnapshot) CloneVT() *MatchSnapshot {
 	}
 	r := new(MatchSnapshot)
 	r.ActiveDataSourceType = m.ActiveDataSourceType
+	r.SourceWatermark = m.SourceWatermark
 	if m.Snapshot != nil {
 		r.Snapshot = m.Snapshot.(interface {
 			CloneVT() isMatchSnapshot_Snapshot
@@ -1084,6 +1087,9 @@ func (this *MatchEventsFeedMessage) EqualVT(that *MatchEventsFeedMessage) bool {
 		}).EqualVT(that.Payload) {
 			return false
 		}
+	}
+	if this.SourceWatermark != that.SourceWatermark {
+		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
@@ -1844,6 +1850,9 @@ func (this *MatchMessage) EqualVT(that *MatchMessage) bool {
 	if this.ActiveDataSourceType != that.ActiveDataSourceType {
 		return false
 	}
+	if this.SourceWatermark != that.SourceWatermark {
+		return false
+	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
@@ -2198,6 +2207,9 @@ func (this *MatchSnapshot) EqualVT(that *MatchSnapshot) bool {
 		}
 	}
 	if this.ActiveDataSourceType != that.ActiveDataSourceType {
+		return false
+	}
+	if this.SourceWatermark != that.SourceWatermark {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)

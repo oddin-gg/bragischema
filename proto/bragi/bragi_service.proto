@@ -79,6 +79,9 @@ message MatchEventsFeedMessage {
     CS2MatchEvents cs2 = 1;
     Dota2MatchEvents dota2 = 2;
   }
+
+  // Internal id of the message this data event originated from. 0 = unknown.
+  uint64 source_watermark = 3;
 }
 
 message MatchTimelineSportsRequest {
@@ -258,6 +261,9 @@ message MatchMessage {
   }
 
   uint32 active_data_source_type = 10;
+
+  // Internal id of the message this data event originated from. 0 = unknown.
+  uint64 source_watermark = 15;
 }
 
 // This oneof joins together all possible (Game)MatchSnapshots. It servers as a helper wrapper for match snapshots, so
@@ -279,6 +285,9 @@ message MatchSnapshot {
   }
 
   uint32 active_data_source_type = 9;
+
+  // Internal id of the message this snapshot originated from. 0 = unknown.
+  uint64 source_watermark = 14;
 }
 
 // This oneof joins together all possible (Game)MatchStates. It servers as a helper wrapper for match states, so
