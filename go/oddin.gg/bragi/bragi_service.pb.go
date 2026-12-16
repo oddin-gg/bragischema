@@ -172,7 +172,7 @@ type MatchEventsFeedMessage struct {
 	//	*MatchEventsFeedMessage_Cs2
 	//	*MatchEventsFeedMessage_Dota2
 	Payload isMatchEventsFeedMessage_Payload `protobuf_oneof:"payload"`
-	// Origin key of the last upstream input this message covers. 0 = unknown.
+	// Internal id of the message this data event originated from. 0 = unknown.
 	SourceWatermark uint64 `protobuf:"varint,3,opt,name=source_watermark,json=sourceWatermark,proto3" json:"source_watermark,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
@@ -1192,7 +1192,7 @@ type MatchMessage struct {
 	//	*MatchMessage_TableTennis
 	Message              isMatchMessage_Message `protobuf_oneof:"message"`
 	ActiveDataSourceType uint32                 `protobuf:"varint,10,opt,name=active_data_source_type,json=activeDataSourceType,proto3" json:"active_data_source_type,omitempty"`
-	// Origin key of the last upstream input this message covers. 0 = unknown.
+	// Internal id of the message this data event originated from. 0 = unknown.
 	SourceWatermark uint64 `protobuf:"varint,15,opt,name=source_watermark,json=sourceWatermark,proto3" json:"source_watermark,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
@@ -1480,7 +1480,7 @@ type MatchSnapshot struct {
 	//	*MatchSnapshot_TableTennis
 	Snapshot             isMatchSnapshot_Snapshot `protobuf_oneof:"snapshot"`
 	ActiveDataSourceType uint32                   `protobuf:"varint,9,opt,name=active_data_source_type,json=activeDataSourceType,proto3" json:"active_data_source_type,omitempty"`
-	// Origin key of the last upstream input this snapshot covers. 0 = unknown.
+	// Internal id of the message this snapshot originated from. 0 = unknown.
 	SourceWatermark uint64 `protobuf:"varint,14,opt,name=source_watermark,json=sourceWatermark,proto3" json:"source_watermark,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
