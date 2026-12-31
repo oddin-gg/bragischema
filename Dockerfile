@@ -1,5 +1,5 @@
 # Start with a Go base image
-FROM golang:1.23
+FROM golang:1.26.12-bookworm
 
 ARG PROTOC_GEN_GO_VERSION="v1.36.3"
 ARG PROTOC_GEN_GO_GRPC_VERSION="v1.5.1"
