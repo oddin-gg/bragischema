@@ -33,3 +33,4 @@ java/ots_schema.jar
 /examples/goconnector/goconnector
 
 .DS_Store
+*/bin
